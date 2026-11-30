@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5-Week Tracker</title>
+  <style>
+    :root {
+      --bg: #12101c;
+      --panel: #1c1930;
+      --line: #342f52;
+      --text: #f1eeff;
+      --muted: #a39dc2;
+      --accent: #5be3a0;
+      color-scheme: dark;
+    }
+
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+    h1 { margin: 0 0 4px; }
+    .scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid var(--line); text-align: center; padding: 4px; min-width: 34px; }
+    th.name, td.name { position: sticky; left: 0; z-index: 1; background: var(--panel); text-align: left; min-width: 110px; padding-left: 8px; }
+    .week { background: #26223f; }
+    .sun { border-right: 3px solid #5a5385; }
+    input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+
+    .graph { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 16px; }
+    .graph h2 { margin: 0 0 4px; font-size: 18px; }
+    .graph svg { width: 100%; height: auto; display: block; }
+    .graph .total { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+    .gridline { stroke: var(--line); stroke-width: 1; }
+    .weekline { stroke: #5a5385; stroke-width: 1; stroke-dasharray: 4 4; }
+    .label { font-size: 11px; fill: var(--muted); }
+    .area { fill: rgba(91, 227, 160, 0.15); }
+    .line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+    .dot { fill: var(--accent); }
+  </style>
+</head>
+<body>
+  <h1>5-Week Tracker</h1>
+  <p>Nov 30, 2026 – Jan 3, 2027</p>
+
+  <div class="scroll"><table id="grid"></table></div>
+
+  <div class="graph">
+    <h2>Progress</h2>
+    <p class="total" id="total"></p>
+    <div id="graph"></div>
+  </div>
+
+  <script>
+    const morning = ["Track Basal", "Write Dream", "Golden Age", "Workout", "Cold Shower", "Skincare"];
+    const DAYS = 35;
+    const LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+    let checks = JSON.parse(localStorage.getItem("statflect-grid") || "{}");
+
+    function dateAt(i) {
+      return new Date(2026, 10, 30 + i);
+    }
+
+    function build() {
+      let html = "";
+
+      html += "<tr><th class='name'></th>";
+      for (let w = 0; w < 5; w++) {
+        const a = dateAt(w * 7);
+        const b = dateAt(w * 7 + 6);
+        html += "<th class='week sun' colspan='7'>Week " + (w + 1) + ": " +
+          MONTHS[a.getMonth()] + " " + a.getDate() + " – " +
+          MONTHS[b.getMonth()] + " " + b.getDate() + "</th>";
+      }
+      html += "</tr>";
+
+      html += "<tr><th class='name'>morning</th>";
+      for (let i = 0; i < DAYS; i++) {
+        const d = dateAt(i);
+        html += "<th class='" + (i % 7 === 6 ? "sun" : "") + "'>" +
+          LETTERS[d.getDay()] + "<br>" + d.getDate() + "</th>";
+      }
+      html += "</tr>";
+
+      morning.forEach(function (name, h) {
+        html += "<tr><td class='name'>" + name + "</td>";
+        for (let i = 0; i < DAYS; i++) {
+          const key = h + "-" + i;
+          html += "<td class='" + (i % 7 === 6 ? "sun" : "") + "'>" +
+            "<input type='checkbox' data-key='" + key + "'" +
+            (checks[key] ? " checked" : "") + "></td>";
+        }
+        html += "</tr>";
+      });
+
+      document.getElementById("grid").innerHTML = html;
+    }
+
+    function countOn(i) {
+      let n = 0;
+      for (let h = 0; h < morning.length; h++) {
+        if (checks[h + "-" + i]) n++;
+      }
+      return n;
+    }
+
+    function drawGraph() {
+      const W = 700, H = 260, L = 34, R = 14, T = 16, B = 38;
+      const plotW = W - L - R;
+      const plotH = H - T - B;
+      const max = morning.length;
+
+      function x(i) { return L + (i / (DAYS - 1)) * plotW; }
+      function y(n) { return T + plotH - (n / max) * plotH; }
+
+      const counts = [];
+      let total = 0;
+      for (let i = 0; i < DAYS; i++) {
+        counts.push(countOn(i));
+        total += counts[i];
+      }
+
+      let svg = "<svg viewBox='0 0 " + W + " " + H + "'>";
+
+      for (let n = 0; n <= max; n++) {
+        svg += "<line class='gridline' x1='" + L + "' x2='" + (W - R) + "' y1='" + y(n) + "' y2='" + y(n) + "'/>";
+        svg += "<text class='label' x='" + (L - 8) + "' y='" + (y(n) + 4) + "' text-anchor='end'>" + n + "</text>";
+      }
+
+      for (let i = 0; i < DAYS; i += 7) {
+        const d = dateAt(i);
+        if (i > 0) {
+          svg += "<line class='weekline' x1='" + x(i) + "' x2='" + x(i) + "' y1='" + T + "' y2='" + (T + plotH) + "'/>";
+        }
+        svg += "<text class='label' x='" + x(i) + "' y='" + (H - 12) + "' text-anchor='middle'>" +
+          MONTHS[d.getMonth()] + " " + d.getDate() + "</text>";
+      }
+
+      let points = "";
+      for (let i = 0; i < DAYS; i++) points += x(i) + "," + y(counts[i]) + " ";
+      svg += "<polygon class='area' points='" + x(0) + "," + y(0) + " " + points + x(DAYS - 1) + "," + y(0) + "'/>";
+      svg += "<polyline class='line' points='" + points + "'/>";
+
+      for (let i = 0; i < DAYS; i++) {
+        svg += "<circle class='dot' cx='" + x(i) + "' cy='" + y(counts[i]) + "' r='3'/>";
+      }
+
+      svg += "</svg>";
+      document.getElementById("graph").innerHTML = svg;
+
+      const possible = DAYS * max;
+      document.getElementById("total").textContent =
+        total + " of " + possible + " checked (" + Math.round(total / possible * 100) + "%)";
+    }
+
+    document.getElementById("grid").addEventListener("change", function (e) {
+      const key = e.target.dataset.key;
+      if (!key) return;
+      if (e.target.checked) checks[key] = true;
+      else delete checks[key];
+      localStorage.setItem("statflect-grid", JSON.stringify(checks));
+      drawGraph();
+    });
+
+    build();
+    drawGraph();
+  </script>
+</body>
+</html>

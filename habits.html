@@ -5,19 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Statflect</title>
   <style>
-    body { font-family: sans-serif; max-width: 480px; margin: 0 auto; padding: 24px 16px; }
+    body { font-family: sans-serif; max-width: 520px; margin: 0 auto; padding: 24px 16px; background: #fafafa; }
     h1 { text-align: center; }
-    form, .card { border: 1px solid #ccc; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    h2 { margin: 0 0 10px; }
+    form { background: #fff; border: 1px solid #ddd; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
     label { display: block; margin-top: 10px; font-size: 14px; }
     input, select, button { font-size: 16px; padding: 8px; margin-top: 4px; }
     input[type=text], input[type=number], select { width: 100%; box-sizing: border-box; }
-    .row { display: flex; gap: 8px; align-items: center; }
+    .panel { border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .card { background: rgba(255,255,255,.75); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
     .row input { width: 80px; margin-top: 0; }
     .row button { margin-top: 0; }
-    .big { font-size: 48px; margin: 8px 0 0; }
-    .small { color: #666; font-size: 14px; }
-    .over { color: crimson; }
+    .big { font-size: 40px; margin: 6px 0 0; }
+    .small { color: #555; font-size: 14px; }
     .good { color: seagreen; }
+    .bad { color: crimson; }
+    .cat-Mental { background: #e8e4ff; }
+    .cat-Physical { background: #ffe9df; }
+    .cat-Social { background: #e0efff; }
+    .cat-Work { background: #e3f5e3; }
+    .cat-Other { background: #eeeeee; }
   </style>
 </head>
 <body>
@@ -27,6 +35,15 @@
     <strong>New habit</strong>
     <label>Name
       <input type="text" id="name" required placeholder="e.g. Study">
+    </label>
+    <label>Category
+      <select id="cat">
+        <option>Mental</option>
+        <option>Physical</option>
+        <option>Social</option>
+        <option>Work</option>
+        <option>Other</option>
+      </select>
     </label>
     <label>Start or stop?
       <select id="kind">
@@ -56,7 +73,7 @@
   <div id="list"></div>
 
   <script>
-    const today = new Date().toDateString();
+    const CATS = ["Mental", "Physical", "Social", "Work", "Other"];
     let habits = JSON.parse(localStorage.getItem("statflect-habits") || "[]");
     let logs = JSON.parse(localStorage.getItem("statflect-logs") || "{}");
 
@@ -65,96 +82,131 @@
       localStorage.setItem("statflect-logs", JSON.stringify(logs));
     }
 
-    function doneToday(id) {
-      return (logs[today] && logs[today][id]) || 0;
+    // the date string for "daysAgo" days back (0 = today)
+    function dayKey(daysAgo) {
+      return new Date(Date.now() - daysAgo * 86400000).toDateString();
     }
 
-    function change(id, amount) {
-      if (!logs[today]) logs[today] = {};
-      logs[today][id] = Math.max(0, doneToday(id) + amount);
-      save();
-      render();
+    function valueOn(id, daysAgo) {
+      const day = logs[dayKey(daysAgo)];
+      return (day && day[id]) || 0;
+    }
+
+    // average per day from daysAgo "from" up to (not including) "to"
+    function average(id, from, to) {
+      let sum = 0;
+      for (let i = from; i < to; i++) sum += valueOn(id, i);
+      return sum / (to - from);
     }
 
     function round(n) {
       return Math.round(n * 100) / 100;
     }
 
+    function addAmount(id, amount) {
+      const key = dayKey(0);
+      if (!logs[key]) logs[key] = {};
+      logs[key][id] = Math.max(0, valueOn(id, 0) + amount);
+      save();
+      render();
+    }
+
+    function weeklyLine(h) {
+      const thisWeek = average(h.id, 0, 7);
+      const lastWeek = average(h.id, 7, 14);
+      const el = document.createElement("div");
+      el.className = "small";
+      if (thisWeek === 0 && lastWeek === 0) {
+        el.textContent = "7-day average: no data yet";
+        return el;
+      }
+      let text = "7-day average: " + round(thisWeek) + " " + h.unit + "/day";
+      if (lastWeek === 0) {
+        text += " (new this week)";
+      } else {
+        const pct = Math.round((thisWeek - lastWeek) / lastWeek * 100);
+        const arrow = pct > 0 ? "▲" : pct < 0 ? "▼" : "–";
+        text += " " + arrow + " " + Math.abs(pct) + "% vs last week";
+        // for start habits up is good, for stop habits down is good
+        const isGood = h.kind === "start" ? pct >= 0 : pct <= 0;
+        el.className = "small " + (isGood ? "good" : "bad");
+      }
+      el.textContent = text;
+      return el;
+    }
+
+    function makeCard(h) {
+      const done = valueOn(h.id, 0);
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("strong");
+      title.textContent = h.name;
+
+      const info = document.createElement("div");
+      info.className = "small";
+      info.textContent = (h.kind === "start" ? "Start" : "Stop") +
+        " · count " + h.mode + " · goal " + h.target + " " + h.unit;
+
+      let shown = done;
+      let label = "of " + h.target + " " + h.unit + " today";
+      if (h.mode === "down") {
+        const left = h.target - done;
+        shown = Math.abs(left);
+        label = left >= 0 ? h.unit + " left today" : h.unit + " over the limit";
+      }
+
+      const big = document.createElement("div");
+      big.className = "big";
+      if (h.kind === "start" && done >= h.target) big.className = "big good";
+      if (h.kind === "stop" && done > h.target) big.className = "big bad";
+      big.textContent = round(shown);
+
+      const status = document.createElement("div");
+      status.className = "small";
+      status.textContent = label;
+
+      const row = document.createElement("div");
+      row.className = "row";
+      const amount = document.createElement("input");
+      amount.type = "number";
+      amount.step = "any";
+      amount.min = "0";
+      amount.value = 1;
+      const addBtn = document.createElement("button");
+      addBtn.textContent = "Add";
+      addBtn.onclick = function () { addAmount(h.id, Number(amount.value) || 0); };
+      const removeBtn = document.createElement("button");
+      removeBtn.textContent = "Remove";
+      removeBtn.onclick = function () { addAmount(h.id, -(Number(amount.value) || 0)); };
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "Delete";
+      delBtn.onclick = function () {
+        if (confirm("Delete " + h.name + "?")) {
+          habits = habits.filter(function (x) { return x.id !== h.id; });
+          save();
+          render();
+        }
+      };
+      row.append(amount, addBtn, removeBtn, delBtn);
+
+      card.append(title, info, big, status, weeklyLine(h), row);
+      return card;
+    }
+
     function render() {
       const list = document.getElementById("list");
       list.innerHTML = "";
-
-      habits.forEach(function (h) {
-        const done = doneToday(h.id);
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const title = document.createElement("strong");
-        title.textContent = h.name;
-
-        const info = document.createElement("div");
-        info.className = "small";
-        info.textContent = (h.kind === "start" ? "Start" : "Stop") +
-          " · count " + h.mode + " · goal " + h.target + " " + h.unit;
-
-        const big = document.createElement("div");
-        big.className = "big";
-        const status = document.createElement("div");
-        status.className = "small";
-
-        if (h.mode === "up") {
-          big.textContent = round(done);
-          status.textContent = "of " + h.target + " " + h.unit;
-          if (h.kind === "start" && done >= h.target) {
-            status.textContent = "Goal reached!";
-            big.className = "big good";
-          }
-          if (h.kind === "stop" && done > h.target) {
-            status.textContent = "Over your limit of " + h.target + " " + h.unit;
-            big.className = "big over";
-          }
-        } else {
-          const left = h.target - done;
-          if (left >= 0) {
-            big.textContent = round(left);
-            status.textContent = h.unit + " left";
-            if (left === 0 && h.kind === "start") {
-              status.textContent = "Goal reached!";
-              big.className = "big good";
-            }
-          } else {
-            big.textContent = round(Math.abs(left));
-            status.textContent = h.unit + " over the limit";
-            big.className = "big over";
-          }
-        }
-
-        const row = document.createElement("div");
-        row.className = "row";
-        const amount = document.createElement("input");
-        amount.type = "number";
-        amount.step = "any";
-        amount.min = "0";
-        amount.value = 1;
-        const addBtn = document.createElement("button");
-        addBtn.textContent = "Add";
-        addBtn.onclick = function () { change(h.id, Number(amount.value) || 0); };
-        const undoBtn = document.createElement("button");
-        undoBtn.textContent = "Remove";
-        undoBtn.onclick = function () { change(h.id, -(Number(amount.value) || 0)); };
-        const delBtn = document.createElement("button");
-        delBtn.textContent = "Delete";
-        delBtn.onclick = function () {
-          if (confirm("Delete " + h.name + "?")) {
-            habits = habits.filter(function (x) { return x.id !== h.id; });
-            save();
-            render();
-          }
-        };
-        row.append(amount, addBtn, undoBtn, delBtn);
-
-        card.append(title, info, big, status, row);
-        list.appendChild(card);
+      CATS.forEach(function (cat) {
+        const inCat = habits.filter(function (h) { return (h.cat || "Other") === cat; });
+        if (inCat.length === 0) return;
+        const panel = document.createElement("div");
+        panel.className = "panel cat-" + cat;
+        const heading = document.createElement("h2");
+        heading.textContent = cat;
+        panel.appendChild(heading);
+        inCat.forEach(function (h) { panel.appendChild(makeCard(h)); });
+        list.appendChild(panel);
       });
     }
 
@@ -163,6 +215,7 @@
       habits.push({
         id: Date.now().toString(),
         name: document.getElementById("name").value,
+        cat: document.getElementById("cat").value,
         kind: document.getElementById("kind").value,
         mode: document.getElementById("mode").value,
         unit: document.getElementById("unit").value,

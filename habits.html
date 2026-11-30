@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statflect</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 0 auto; padding: 24px 16px; }
+    h1 { text-align: center; }
+    form, .card { border: 1px solid #ccc; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; margin-top: 10px; font-size: 14px; }
+    input, select, button { font-size: 16px; padding: 8px; margin-top: 4px; }
+    input[type=text], input[type=number], select { width: 100%; box-sizing: border-box; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row input { width: 80px; margin-top: 0; }
+    .row button { margin-top: 0; }
+    .big { font-size: 48px; margin: 8px 0 0; }
+    .small { color: #666; font-size: 14px; }
+    .over { color: crimson; }
+    .good { color: seagreen; }
+  </style>
+</head>
+<body>
+  <h1>Statflect</h1>
+
+  <form id="new-habit">
+    <strong>New habit</strong>
+    <label>Name
+      <input type="text" id="name" required placeholder="e.g. Study">
+    </label>
+    <label>Start or stop?
+      <select id="kind">
+        <option value="start">Start (build a habit)</option>
+        <option value="stop">Stop (quit a habit)</option>
+      </select>
+    </label>
+    <label>Count up or down?
+      <select id="mode">
+        <option value="up">Count up (0 to goal)</option>
+        <option value="down">Count down (goal to 0)</option>
+      </select>
+    </label>
+    <label>Measured in
+      <select id="unit">
+        <option value="times">times</option>
+        <option value="minutes">minutes</option>
+        <option value="hours">hours</option>
+      </select>
+    </label>
+    <label>Daily goal or limit
+      <input type="number" id="target" min="0.1" step="any" value="1">
+    </label>
+    <button type="submit">Add habit</button>
+  </form>
+
+  <div id="list"></div>
+
+  <script>
+    const today = new Date().toDateString();
+    let habits = JSON.parse(localStorage.getItem("statflect-habits") || "[]");
+    let logs = JSON.parse(localStorage.getItem("statflect-logs") || "{}");
+
+    function save() {
+      localStorage.setItem("statflect-habits", JSON.stringify(habits));
+      localStorage.setItem("statflect-logs", JSON.stringify(logs));
+    }
+
+    function doneToday(id) {
+      return (logs[today] && logs[today][id]) || 0;
+    }
+
+    function change(id, amount) {
+      if (!logs[today]) logs[today] = {};
+      logs[today][id] = Math.max(0, doneToday(id) + amount);
+      save();
+      render();
+    }
+
+    function round(n) {
+      return Math.round(n * 100) / 100;
+    }
+
+    function render() {
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+
+      habits.forEach(function (h) {
+        const done = doneToday(h.id);
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const title = document.createElement("strong");
+        title.textContent = h.name;
+
+        const info = document.createElement("div");
+        info.className = "small";
+        info.textContent = (h.kind === "start" ? "Start" : "Stop") +
+          " · count " + h.mode + " · goal " + h.target + " " + h.unit;
+
+        const big = document.createElement("div");
+        big.className = "big";
+        const status = document.createElement("div");
+        status.className = "small";
+
+        if (h.mode === "up") {
+          big.textContent = round(done);
+          status.textContent = "of " + h.target + " " + h.unit;
+          if (h.kind === "start" && done >= h.target) {
+            status.textContent = "Goal reached!";
+            big.className = "big good";
+          }
+          if (h.kind === "stop" && done > h.target) {
+            status.textContent = "Over your limit of " + h.target + " " + h.unit;
+            big.className = "big over";
+          }
+        } else {
+          const left = h.target - done;
+          if (left >= 0) {
+            big.textContent = round(left);
+            status.textContent = h.unit + " left";
+            if (left === 0 && h.kind === "start") {
+              status.textContent = "Goal reached!";
+              big.className = "big good";
+            }
+          } else {
+            big.textContent = round(Math.abs(left));
+            status.textContent = h.unit + " over the limit";
+            big.className = "big over";
+          }
+        }
+
+        const row = document.createElement("div");
+        row.className = "row";
+        const amount = document.createElement("input");
+        amount.type = "number";
+        amount.step = "any";
+        amount.min = "0";
+        amount.value = 1;
+        const addBtn = document.createElement("button");
+        addBtn.textContent = "Add";
+        addBtn.onclick = function () { change(h.id, Number(amount.value) || 0); };
+        const undoBtn = document.createElement("button");
+        undoBtn.textContent = "Remove";
+        undoBtn.onclick = function () { change(h.id, -(Number(amount.value) || 0)); };
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.onclick = function () {
+          if (confirm("Delete " + h.name + "?")) {
+            habits = habits.filter(function (x) { return x.id !== h.id; });
+            save();
+            render();
+          }
+        };
+        row.append(amount, addBtn, undoBtn, delBtn);
+
+        card.append(title, info, big, status, row);
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("new-habit").addEventListener("submit", function (e) {
+      e.preventDefault();
+      habits.push({
+        id: Date.now().toString(),
+        name: document.getElementById("name").value,
+        kind: document.getElementById("kind").value,
+        mode: document.getElementById("mode").value,
+        unit: document.getElementById("unit").value,
+        target: Number(document.getElementById("target").value)
+      });
+      save();
+      e.target.reset();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

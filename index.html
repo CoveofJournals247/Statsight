@@ -1,1 +1,33 @@
-Hello, Statflect!
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statflect</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 40px 16px; }
+    #count { font-size: 72px; margin: 20px 0; }
+    button { font-size: 18px; padding: 12px 24px; }
+  </style>
+</head>
+<body>
+  <h1>Statflect</h1>
+  <p>Times I did my habit today</p>
+  <div id="count">0</div>
+  <button onclick="add()">+1</button>
+
+  <script>
+    const today = new Date().toDateString();
+    let data = JSON.parse(localStorage.getItem("statflect") || "{}");
+    function show() {
+      document.getElementById("count").textContent = data[today] || 0;
+    }
+    function add() {
+      data[today] = (data[today] || 0) + 1;
+      localStorage.setItem("statflect", JSON.stringify(data));
+      show();
+    }
+    show();
+  </script>
+</body>
+</html>

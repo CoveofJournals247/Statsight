@@ -22,7 +22,7 @@ p{margin:0 0 8px;font-size:13px}.sub{color:var(--muted);font-size:13px}
 .bars{display:flex;gap:8px;align-items:flex-end;height:100px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:11px;color:var(--muted)}.bar i{display:block;width:100%;background:var(--accent);border-radius:6px 6px 2px 2px;min-height:3px;opacity:.85}
 .ev{display:flex;align-items:center;gap:10px}.ev i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);flex:none}
 .gap{margin-left:6px;border-left:2px solid var(--accent);padding:7px 0 7px 17px;font-size:12px;color:var(--muted)}
-input[type=text],input[type=number],input[type=date]{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;outline:0}
+input[type=text],input[type=number],input[type=date],input[type=time]{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;outline:0}
 input:focus{border-color:var(--accent)}.err{color:#ff7a85;font-size:12px;margin-top:6px}
 .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}.li .g{flex:1;min-width:0}
 .x{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
@@ -49,25 +49,25 @@ nav button.on{color:var(--accent);background:var(--panel2);font-weight:600}
 .fab{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:#06130d;font-size:30px;line-height:1;cursor:pointer;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .sbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:560px;display:flex;flex-direction:column;gap:10px}
 .pb{height:6px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-top:8px}.pb i{display:block;height:100%;background:var(--accent)}.pg{width:76px!important;padding:8px!important;text-align:center}
-</style></head><body>
+.tabs.sc{overflow-x:auto;scrollbar-width:none}.tabs.sc::-webkit-scrollbar{display:none}.tabs.sc button{flex:none;padding:9px 16px}.chp{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chp button{flex:1;min-width:38px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:9px 0;font:inherit;cursor:pointer}.chp button.on{background:var(--accent);border-color:var(--accent);color:#06130d;font-weight:600}.lbl{font-size:12px;color:var(--muted);margin:12px 0 6px}.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.st3 div{background:var(--panel2);border-radius:12px;padding:10px;text-align:center}.st3 b{display:block;font-size:18px}.st3 span{font-size:11px;color:var(--muted)}.rc{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.rc .h{text-align:center;font-size:11px;color:var(--muted)}.rd{position:relative;aspect-ratio:2/3;background:var(--panel2);border-radius:8px;overflow:hidden;cursor:pointer}.rd.tdy{box-shadow:inset 0 0 0 2px var(--accent)}.rd b{position:absolute;top:3px;left:5px;font-size:10px;font-weight:600;color:var(--muted)}.rd.has{background:rgba(91,227,160,.18)}.rd.has b{color:var(--text)}.rd em{position:absolute;bottom:3px;right:4px;font-size:10px;font-style:normal;color:#fff;background:rgba(0,0,0,.6);border-radius:6px;padding:0 4px}.rd .rt{position:absolute;inset:16px 3px 3px;font-size:8px;line-height:1.2;overflow:hidden;color:var(--text)}.mc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.mc .h{text-align:center;font-size:11px;color:var(--muted)}.mcell{aspect-ratio:1;background:var(--panel);border:1px solid var(--line);border-radius:8px;position:relative;cursor:pointer;padding:3px 4px}.mcell.sel{border-color:var(--accent)}.mcell.tdy .n{color:var(--accent)}.mcell .n{font-size:10px;font-weight:600;color:var(--muted)}.dg{position:absolute;left:4px;right:4px;bottom:4px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;justify-items:center}.dg i{width:6px;height:6px;border-radius:50%;opacity:.12}.dg i.on{opacity:1}.legd{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:11px;color:var(--muted)}.legd span{display:flex;align-items:center;gap:5px}.legd i{width:8px;height:8px;border-radius:50%}</style></head><body>
 <div id="v"></div><nav><div id="nav"></div></nav>
 <script>
 const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let H={water:{},food:[],bbt:{},sent:[],books:[]};try{H=Object.assign(H,JSON.parse(localStorage.getItem('hub1')||'{}'))}catch(e){}
+let H={water:{},food:[],bbt:{},sent:[],books:[],sleep:{},poop:[],reads:[],workout:[]};try{H=Object.assign(H,JSON.parse(localStorage.getItem('hub1')||'{}'))}catch(e){}
 const saveH=()=>{try{localStorage.setItem('hub1',JSON.stringify(H))}catch(e){}};
 let checks={};try{checks=JSON.parse(localStorage.getItem('statflect-grid')||'{}')}catch(e){}
-let sec='journal',tab={health:'water',life:'sent'},errMsg='',sh=null,sv='year',cur=new Date();
+let sec='journal',tab={health:'water',life:'sent',journal:'five'},errMsg='',sh=null,sv='year',cur=new Date();
 const tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const dt=t=>new Date(t).toLocaleDateString([],{month:'short',day:'numeric'});
 const dur=ms=>Math.floor(ms/36e5)+'h '+p2(Math.floor(ms/6e4)%60)+'m';
 const IC={health:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',life:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',journal:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/>',money:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.500 0-2.500.8-2.500 2s1 1.600 2.500 2 2.500.8 2.500 2-1 2-2.500 2c-1 0-2-.5-2.500-1.500M12 6v2M12 16v2"/>',time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 const NAME={health:'Health',life:'Life',journal:'Journal',money:'Money',time:'Time'};
-function go(s){if(s&&s!==sec){sec=s;errMsg='';sh=null}
+function go(s){if(s&&s!==sec){sec=s;errMsg='';sh=null;fe=null;rs=null}
 $('#nav').innerHTML=Object.keys(NAME).map(k=>'<button class="'+(sec===k?'on':'')+'" onclick="go(\''+k+'\')"><svg viewBox="0 0 24 24">'+IC[k]+'</svg>'+NAME[k]+'</button>').join('');
-$('#v').innerHTML=({health,life,journal:jHtml,money:()=>soon('Money','A simple, Cashew-style log of income and spending.'),time:()=>soon('Time','A 7-day planner with Planned and Actual lanes.')})[sec]();
-if(sec==='journal')jInit();if(sh&&$('#st'))setTimeout(()=>$('#st').focus(),50);if(s)window.scrollTo(0,0)}
+$('#v').innerHTML=({health,life,journal,money:()=>soon('Money','A simple, Cashew-style log of income and spending.'),time:()=>soon('Time','A 7-day planner with Planned and Actual lanes.')})[sec]();
+if(sec==='journal'&&tab.journal==='five')jInit();if(sh&&$('#st'))setTimeout(()=>$('#st').focus(),50);if(s)window.scrollTo(0,0)}
 function soon(t,d){return'<h1>'+t+'</h1><p class="sub">Coming next</p><div class="card"><b>'+d+'</b><p class="sub" style="margin-top:6px">This section is next in the build order.</p></div>'}
 /* Journal */
 const morning=["Track Basal","Write Dream","Golden Age","Workout","Cold Shower","Skincare"],DAYS=35,LET=["S","M","T","W","T","F","S"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -91,31 +91,93 @@ s+="<polygon class='area' points='"+x(0)+","+y(0)+" "+pt+x(DAYS-1)+","+y(0)+"'/>
 for(let i=0;i<DAYS;i++)s+="<circle class='dot' cx='"+x(i)+"' cy='"+y(cs[i])+"' r='3'/>";
 $('#graph').innerHTML=s+"</svg>";$('#total').textContent=tot+" of "+DAYS*mx+" checked ("+Math.round(tot/(DAYS*mx)*100)+"%)"}
 /* Health */
-const HT={water:'Water',fasting:'Fasting',food:'Food',btt:'BTT'};
-function health(){const t=tab.health;return'<h1>Health</h1><div class="tabs">'+Object.keys(HT).map(k=>'<button class="'+(t===k?'on':'')+'" onclick="tab.health=\''+k+'\';errMsg=\'\';go()">'+HT[k]+'</button>').join('')+'</div>'+({water,fasting,food,btt})[t]()}
+const HT={water:'Water',fasting:'Fasting',food:'Food',btt:'BTT',sleep:'Sleep',merde:'Merde',workout:'Workout'};
+function health(){const t=tab.health;return'<h1>Health</h1><div class="tabs sc">'+Object.keys(HT).map(k=>'<button class="'+(t===k?'on':'')+'" onclick="tab.health=\''+k+'\';errMsg=\'\';go()">'+HT[k]+'</button>').join('')+'</div>'+({water,fasting,food,btt,sleep,merde,workout})[t]()}
 function wat(x){const d=iso(new Date());H.water[d]=Math.max(0,(H.water[d]||0)+x);saveH();go()}
 function water(){const n=H.water[iso(new Date())]||0;
 let o='<div class="card c"><div class="big">'+n+' <span>/ 8 glasses</span></div><div class="sub">'+n*250+' ml of 2,000 ml</div><div class="glasses">'+[0,1,2,3,4,5,6,7].map(i=>'<i class="'+(i<n?'f':'')+'"></i>').join('')+'</div><div class="row2"><button class="b2" onclick="wat(-1)">−</button><button class="b1" onclick="wat(1)">+ Glass</button></div></div><h2>Last 7 days</h2><div class="card"><div class="bars">';
 for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=H.water[iso(d)]||0;o+='<div class="bar"><span>'+v+'</span><i style="height:'+Math.round(Math.min(v,8)/8*64)+'px"></i>'+LET[d.getDay()]+'</div>'}
 return o+'</div></div>'}
-function fasting(){const f=H.food.slice().sort((a,b)=>a.t-b.t),last=f[f.length-1];
-let o='<div class="card c">'+(last?'<div class="sub">Since last meal</div><div class="big">'+dur(Date.now()-last.t)+'</div><div class="sub">Ate at '+tm(last.t)+'</div>':'<div class="sub">No meals logged yet.</div>')+'<div class="row2"><button class="b1" onclick="tab.health=\'food\';go()">Log a meal</button></div></div>';
-const r=f.slice(-8);if(r.length){let lg=0;for(let i=1;i<f.length;i++)lg=Math.max(lg,f[i].t-f[i-1].t);
-o+='<h2>Your wait chain</h2><div class="card">';r.forEach((e,i)=>{if(i)o+='<div class="gap">waited '+dur(e.t-r[i-1].t)+'</div>';o+='<div class="ev"><i></i><b>'+tm(e.t)+'</b><span class="sub">'+dt(e.t)+(e.txt?' · '+esc(e.txt):'')+'</span></div>'});
-o+='</div>'+(lg?'<p class="sub" style="margin-top:10px">Longest wait so far: '+dur(lg)+'</p>':'')}
-return o}
-function addFood(){H.food.push({t:Date.now(),txt:$('#fd').value.trim()});saveH();go()}
-function delFood(t){H.food=H.food.filter(e=>e.t!==t);saveH();go()}
-function food(){let o='<div class="card"><input type="text" id="fd" maxlength="80" placeholder="What did you eat? (optional)"><div class="row2"><button class="b1" onclick="addFood()">Log meal now</button></div></div><h2>Recent meals</h2>';
+let fe=null;
+function addFood(){const tv=$('#ft').value,txt=$('#fd').value.trim();let t=Date.now();if(tv){const a=tv.split(':'),d=new Date();d.setHours(+a[0],+a[1],0,0);t=d.getTime()}H.food.push({t,txt});saveH();go()}
+function editFood(t){const e=H.food.find(x=>x.t===t);if(!e)return;const d=new Date(t);fe={o:t,d:iso(d),h:p2(d.getHours())+':'+p2(d.getMinutes()),x:e.txt||''};errMsg='';go()}
+function saveFood(){const d=$('#fed').value,h=$('#feh').value,x=$('#fex').value.trim();
+if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!h){errMsg='Enter a valid date and time.';fe.x=x;go();return}
+const a=h.split(':'),dd=pdt(d);dd.setHours(+a[0],+a[1],0,0);const e=H.food.find(z=>z.t===fe.o);e.t=dd.getTime();e.txt=x;fe=null;errMsg='';saveH();go()}
+function delFoodE(){H.food=H.food.filter(z=>z.t!==fe.o);fe=null;saveH();go()}
+function foodSheet(){return fe?'<div class="sbg" onclick="fe=null;errMsg=\'\';go()"><div class="sheet" onclick="event.stopPropagation()"><b>Edit meal</b><input type="date" id="fed" value="'+fe.d+'"><input type="time" id="feh" value="'+fe.h+'"><input type="text" id="fex" maxlength="80" placeholder="What did you eat?" value="'+esc(fe.x)+'">'+(errMsg?'<div class="err">'+errMsg+'</div>':'')+'<div class="row2"><button class="b1" onclick="saveFood()">Save</button><button class="b2" style="width:auto;padding:13px 16px" onclick="delFoodE()">Delete</button></div></div></div>':''}
+function food(){let o='<div class="card"><input type="text" id="fd" maxlength="80" placeholder="What did you eat? (optional)"><div class="lbl">Time (leave empty for now)</div><input type="time" id="ft"><div class="row2"><button class="b1" onclick="addFood()">Log meal</button></div></div><h2>Recent meals · tap to edit</h2>';
 const L=H.food.slice().sort((a,b)=>b.t-a.t).slice(0,20);
-return o+(L.length?'<div class="card">'+L.map(e=>'<div class="li"><div class="g"><b>'+tm(e.t)+'</b> <span class="sub">'+dt(e.t)+'</span><div>'+(e.txt?esc(e.txt):'<span class="sub">Meal</span>')+'</div></div><button class="x" onclick="delFood('+e.t+')">×</button></div>').join('')+'</div>':'<div class="card sub c">Nothing logged yet.</div>')}
+return o+(L.length?'<div class="card">'+L.map(e=>'<div class="li" style="cursor:pointer" onclick="editFood('+e.t+')"><div class="g"><b>'+tm(e.t)+'</b> <span class="sub">'+dt(e.t)+'</span><div>'+(e.txt?esc(e.txt):'<span class="sub">Meal</span>')+'</div></div></div>').join('')+'</div>':'<div class="card sub c">Nothing logged yet.</div>')+foodSheet()}
+/* Workout */
+let wf={d:'',type:'',min:'',n:''};const WT=['Strength','Run','Walk','Yoga','Other'];
+function wType(t){wf.type=wf.type===t?'':t;go()}
+function saveW(){if(!/^\d{4}-\d{2}-\d{2}$/.test(wf.d)){errMsg='Pick a valid date.';go();return}
+if(!wf.type){errMsg='Choose a workout type.';go();return}
+const m=parseInt(wf.min,10);if(!(m>=1&&m<=600)){errMsg='Minutes must be between 1 and 600.';go();return}
+H.workout.push({id:Date.now(),d:wf.d,type:wf.type,min:m,note:wf.n.trim()});wf.type=wf.min=wf.n='';errMsg='';saveH();go()}
+function delW(id){H.workout=H.workout.filter(w=>w.id!==id);saveH();go()}
+function workout(){if(!wf.d)wf.d=iso(new Date());const t0=new Date();t0.setDate(t0.getDate()-6);const wk=H.workout.filter(w=>w.d>=iso(t0));
+let o='<div class="card"><input type="date" value="'+wf.d+'" oninput="wf.d=this.value"><div class="chp">'+WT.map(t=>'<button class="'+(wf.type===t?'on':'')+'" onclick="wType(\''+t+'\')">'+t+'</button>').join('')+'</div><div class="lbl">Minutes</div><input type="number" inputmode="numeric" placeholder="45" value="'+wf.min+'" oninput="wf.min=this.value"><div class="lbl">Note (optional)</div><input type="text" maxlength="80" placeholder="e.g. legs day" value="'+esc(wf.n)+'" oninput="wf.n=this.value">'+(errMsg?'<div class="err">'+errMsg+'</div>':'')+'<div class="row2"><button class="b1" onclick="saveW()">Log workout</button></div></div>';
+o+='<div class="st3"><div><b>'+wk.length+'</b><span>Last 7 days</span></div><div><b>'+wk.reduce((a,w)=>a+w.min,0)+'</b><span>Minutes</span></div><div><b>'+H.workout.length+'</b><span>All time</span></div></div><h2>Minutes per day</h2><div class="card"><div class="bars">';
+for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=H.workout.filter(w=>w.d===iso(d)).reduce((a,w)=>a+w.min,0);o+='<div class="bar"><span>'+(v||'')+'</span><i style="height:'+Math.round(Math.min(v,120)/120*64)+'px"></i>'+LET[d.getDay()]+'</div>'}
+o+='</div></div>';const L=H.workout.slice().sort((a,b)=>b.d<a.d?-1:b.d>a.d?1:b.id-a.id).slice(0,10);
+return o+(L.length?'<h2>Recent</h2><div class="card">'+L.map(w=>'<div class="li"><div class="g"><b>'+w.type+' · '+w.min+' min</b> <span class="sub">'+dt(pdt(w.d).getTime())+(w.note?' · '+esc(w.note):'')+'</span></div><button class="x" onclick="delW('+w.id+')">×</button></div>').join('')+'</div>':'')}
 function saveBtt(){const v=parseFloat($('#bt').value);if(!(v>=34&&v<=42)){errMsg='Enter a temperature between 34 and 42 °C.';go();return}errMsg='';H.bbt[iso(new Date())]=Math.round(v*100)/100;saveH();go()}
 function btt(){const d=iso(new Date()),ks=Object.keys(H.bbt).sort().slice(-14),vs=ks.map(k=>H.bbt[k]);
 let o='<div class="card"><div class="sub" style="margin-bottom:8px">Basal temperature today (°C)</div><input type="number" id="bt" step="0.01" inputmode="decimal" placeholder="36.50" value="'+(H.bbt[d]||'')+'">'+(errMsg?'<div class="err">'+errMsg+'</div>':'')+'<div class="row2"><button class="b1" onclick="saveBtt()">'+(H.bbt[d]?'Update today':'Save today')+'</button></div></div><h2>Last 14 entries</h2>';
 if(vs.length<2)return o+'<div class="card sub c">Log at least 2 days to see your chart.</div>';
 const mn=Math.min(...vs)-.1,mx=Math.max(...vs)+.1,W=300,L=8,R=292,T=14,B=92,x=i=>L+i*(R-L)/(vs.length-1),y=v=>B-(v-mn)/(mx-mn)*(B-T),pts=vs.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1));
 return o+'<div class="card"><svg viewBox="0 0 300 110"><line x1="8" x2="292" y1="14" y2="14" class="gridline"/><line x1="8" x2="292" y1="92" y2="92" class="gridline"/><path d="M8,92 L'+pts.join(' L')+' L292,92Z" class="area"/><polyline points="'+pts.join(' ')+'" class="line"/>'+vs.map((v,i)=>'<circle class="dot" cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="3"/>').join('')+'<text class="label" x="8" y="106" style="font-size:9px">'+ks[0].slice(5)+'</text><text class="label" x="292" y="106" text-anchor="end" style="font-size:9px">'+ks[ks.length-1].slice(5)+'</text><text class="label" x="292" y="10" text-anchor="end" style="font-size:9px">'+Math.max(...vs)+'°</text></svg></div>'}
-/* Life */
+
+/* Day chart (shared by Fasting + Sleep). map[day]=[startHour,endHour]; lo/hi = hours shown on the y axis */
+let fm=0,fsel=null,sf={d:'',b:'',w:'',q:0},mb=0;
+function mInfo(o){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+o,1);return{y:d.getFullYear(),m:d.getMonth(),n:new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),label:d.toLocaleDateString([],{month:'long',year:'numeric'})}}
+function dayChart(map,lo,hi,ticks,cb,n,sel){const W=340,Ht=250,L=34,R=8,T=12,B=22,cw=(W-L-R)/n,y=h=>T+(Math.min(Math.max(h,lo),hi)-lo)/(hi-lo)*(Ht-T-B),x=d=>L+(d-.5)*cw;
+let s='<svg viewBox="0 0 '+W+' '+Ht+'">';
+ticks.forEach(t=>{s+='<line class="gridline" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t[0])+'" y2="'+y(t[0])+'"/><text class="label" x="'+(L-5)+'" y="'+(y(t[0])+3)+'" text-anchor="end" style="font-size:9px">'+t[1]+'</text>'});
+for(let d=1;d<=n;d++){const m=map[d];if(sel===d)s+='<rect x="'+(x(d)-cw/2)+'" y="'+T+'" width="'+cw+'" height="'+(Ht-T-B)+'" style="fill:rgba(91,227,160,.12)"/>';
+if(m){const y1=y(m[0]),y2=y(m[1]);s+='<line x1="'+x(d)+'" x2="'+x(d)+'" y1="'+y1+'" y2="'+y2+'" style="stroke:var(--accent);stroke-width:1.6"/><circle cx="'+x(d)+'" cy="'+y1+'" r="2.8" style="fill:var(--bg);stroke:var(--accent);stroke-width:1.5"/>'+(m[1]>m[0]?'<circle cx="'+x(d)+'" cy="'+y2+'" r="2.8" style="fill:var(--accent)"/>':'')}
+s+='<text class="label" x="'+x(d)+'" y="'+(Ht-8)+'" text-anchor="middle" style="font-size:6.5px">'+d+'</text><rect x="'+(x(d)-cw/2)+'" y="'+T+'" width="'+cw+'" height="'+(Ht-T)+'" style="fill:transparent;cursor:pointer" onclick="'+cb+'('+d+')"/>'}
+return s+'</svg>'}
+function mNav(mi){return'<div class="nv"><button onclick="fm--;fsel=null;go()">‹</button><b class="g" style="text-align:center">'+mi.label+'</b><button onclick="fm++;fsel=null;go()">›</button></div>'}
+const hr=t=>{const d=new Date(t);return d.getHours()+d.getMinutes()/60};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,hm=h=>Math.floor(h)+'h '+p2(Math.round(h%1*60))+'m';
+/* Fasting */
+function fSel(d){fsel=fsel===d?null:d;go()}
+function fasting(){const mi=mInfo(fm),f=H.food.slice().sort((a,b)=>a.t-b.t),last=f[f.length-1],map={},inM=e=>{const d=new Date(e.t);return d.getFullYear()===mi.y&&d.getMonth()===mi.m};
+f.filter(inM).forEach(e=>{const k=new Date(e.t).getDate(),h=hr(e.t),c=map[k];if(!c)map[k]=[h,h];else{c[0]=Math.min(c[0],h);c[1]=Math.max(c[1],h)}});
+let lg=0;for(let i=1;i<f.length;i++)if(inM(f[i])&&inM(f[i-1]))lg=Math.max(lg,f[i].t-f[i-1].t);
+const ks=Object.keys(map),aw=avg(ks.map(k=>map[k][1]-map[k][0]));
+let o='<div class="card c">'+(last?'<div class="sub">Since last meal</div><div class="big">'+dur(Date.now()-last.t)+'</div><div class="sub">Ate at '+tm(last.t)+'</div>':'<div class="sub">No meals logged yet.</div>')+'<div class="row2"><button class="b1" onclick="tab.health=\'food\';go()">Log a meal</button></div></div><h2>Eating windows</h2><div class="card">'+mNav(mi)+dayChart(map,5,24,[[6,'6a'],[9,'9a'],[12,'12p'],[15,'3p'],[18,'6p'],[21,'9p'],[24,'12a']],'fSel',mi.n,fsel)+'<p class="sub" style="margin:6px 0 0">○ first meal &nbsp; ● last meal &nbsp; the gap is your fast. Tap a day, then a meal to edit its time.</p><div class="st3"><div><b>'+ks.length+'</b><span>Days logged</span></div><div><b>'+(ks.length?hm(aw):'–')+'</b><span>Avg window</span></div><div><b>'+(lg?dur(lg):'–')+'</b><span>Longest wait</span></div></div></div>';
+if(fsel){const ms=f.filter(e=>inM(e)&&new Date(e.t).getDate()===fsel);o+='<h2>'+new Date(mi.y,mi.m,fsel).toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})+'</h2><div class="card">'+(ms.length?ms.map(e=>'<div class="li" style="cursor:pointer" onclick="editFood('+e.t+')"><div class="g"><b>'+tm(e.t)+'</b> <span class="sub">'+(e.txt?esc(e.txt):'Meal')+'</span></div></div>').join(''):'<span class="sub">No meals this day.</span>')+'</div>'}
+return o+foodSheet()}
+/* Sleep */
+const sleepDur=(b,w)=>{const p=x=>{const a=x.split(':');return+a[0]*60+ +a[1]};let m=p(w)-p(b);if(m<=0)m+=1440;return m/60};
+const hh=x=>{const a=x.split(':');return+a[0]+ +a[1]/60};
+function sq(n){sf.q=sf.q===n?0:n;go()}
+function saveSleep(){if(!/^\d{4}-\d{2}-\d{2}$/.test(sf.d)){errMsg='Pick a valid date.';go();return}
+if(!sf.b||!sf.w){errMsg='Enter both bedtime and wake time.';go();return}
+const d=sleepDur(sf.b,sf.w);if(d<1||d>16){errMsg='Check the times: sleep should be between 1 and 16 hours.';go();return}
+H.sleep[sf.d]={b:sf.b,w:sf.w,q:sf.q};errMsg='';sf.b=sf.w='';sf.q=0;saveH();go()}
+function delSleep(k){delete H.sleep[k];saveH();go()}
+function sSel(d){fsel=fsel===d?null:d;go()}
+function sleep(){const mi=mInfo(fm);if(!sf.d)sf.d=iso(new Date());const map={},ks=Object.keys(H.sleep).sort();
+ks.forEach(k=>{const d=pdt(k);if(d.getFullYear()===mi.y&&d.getMonth()===mi.m){const e=H.sleep[k];let b=hh(e.b),w=hh(e.w);if(b<12)b+=24;if(w<18)w+=24;map[d.getDate()]=[b,Math.max(w,b)]}});
+const all=ks.map(k=>H.sleep[k]),ad=avg(all.map(e=>sleepDur(e.b,e.w))),qs=all.filter(e=>e.q).map(e=>e.q);
+let o='<div class="card"><div class="sub">Night you woke up on</div><input type="date" id="sld" value="'+sf.d+'" oninput="sf.d=this.value"><div class="lbl">Bedtime</div><input type="time" value="'+sf.b+'" oninput="sf.b=this.value"><div class="lbl">Wake time</div><input type="time" value="'+sf.w+'" oninput="sf.w=this.value"><div class="lbl">How did you sleep? (optional)</div><div class="chp">'+[1,2,3,4,5].map(n=>'<button class="'+(sf.q===n?'on':'')+'" onclick="sq('+n+')">'+n+'</button>').join('')+'</div>'+(errMsg?'<div class="err">'+errMsg+'</div>':'')+'<div class="row2"><button class="b1" onclick="saveSleep()">'+(H.sleep[sf.d]?'Update night':'Save night')+'</button></div></div><h2>Sleep windows</h2><div class="card">'+mNav(mi)+dayChart(map,18,36,[[18,'6p'],[21,'9p'],[24,'12a'],[27,'3a'],[30,'6a'],[33,'9a'],[36,'12p']],'sSel',mi.n,fsel)+'<p class="sub" style="margin:6px 0 0">○ bedtime &nbsp; ● wake up</p><div class="st3"><div><b>'+ks.length+'</b><span>Nights</span></div><div><b>'+(all.length?hm(ad):'–')+'</b><span>Avg sleep</span></div><div><b>'+(qs.length?avg(qs).toFixed(1):'–')+'</b><span>Avg quality</span></div></div></div>';
+const rc=ks.slice(-7).reverse();
+if(rc.length)o+='<h2>Recent nights</h2><div class="card">'+rc.map(k=>{const e=H.sleep[k];return'<div class="li"><div class="g"><b>'+dt(pdt(k).getTime())+'</b> <span class="sub">'+e.b+' → '+e.w+' · '+hm(sleepDur(e.b,e.w))+(e.q?' · '+e.q+'/5':'')+'</span></div><button class="x" onclick="delSleep(\''+k+'\')">×</button></div>'}).join('')+'</div>';
+return o}
+/* Merde */
+function setB(n){mb=mb===n?0:n;go()}
+function logM(){H.poop.push({t:Date.now(),b:mb});mb=0;saveH();go()}
+function delM(t){H.poop=H.poop.filter(e=>e.t!==t);saveH();go()}
+function merde(){const k0=iso(new Date()),cnt=k=>H.poop.filter(e=>iso(new Date(e.t))===k).length;
+let o='<div class="card c"><div class="big">'+cnt(k0)+' <span>today</span></div><div class="lbl">Type (optional) · 1 = hard lumps, 7 = liquid</div><div class="chp">'+[1,2,3,4,5,6,7].map(n=>'<button class="'+(mb===n?'on':'')+'" onclick="setB('+n+')">'+n+'</button>').join('')+'</div><div class="row2"><button class="b1" onclick="logM()">Log now</button></div></div><h2>Last 7 days</h2><div class="card"><div class="bars">';
+for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=cnt(iso(d));o+='<div class="bar"><span>'+v+'</span><i style="height:'+Math.min(v,5)*13+'px"></i>'+LET[d.getDay()]+'</div>'}
+o+='</div></div>';const L=H.poop.slice().sort((a,b)=>b.t-a.t).slice(0,12);
+return o+(L.length?'<h2>Recent</h2><div class="card">'+L.map(e=>'<div class="li"><div class="g"><b>'+tm(e.t)+'</b> <span class="sub">'+dt(e.t)+(e.b?' · type '+e.b:'')+'</span></div><button class="x" onclick="delM('+e.t+')">×</button></div>').join('')+'</div>':'')}
 const pdt=s=>{const a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])};
 const LT={sent:'Sentence',books:'Books'};
 function life(){const t=tab.life;return'<div class="tabs">'+Object.keys(LT).map(k=>'<button class="'+(t===k?'on':'')+'" onclick="tab.life=\''+k+'\';errMsg=\'\';go()">'+LT[k]+'</button>').join('')+'</div>'+(t==='sent'?sent():books())}
@@ -141,14 +203,49 @@ if(!t){errMsg='Write a sentence first.';sh.d=d;go();return}
 if(sh.id){const e=H.sent.find(x=>x.id===sh.id);e.d=d;e.t=t}else H.sent.push({id:Date.now(),d,t});
 sh=null;errMsg='';saveH();go()}
 function delS(){H.sent=H.sent.filter(x=>x.id!==sh.id);sh=null;saveH();go()}
-function addBook(){const t=$('#bk').value.trim(),n=parseInt($('#bp').value,10);
-if(!t){errMsg='Enter a book title.';go();return}if(!(n>=1&&n<=5000)){errMsg='Pages must be between 1 and 5000.';go();return}
-errMsg='';H.books.push({id:Date.now(),t,n,p:0});saveH();go()}
-function setPg(id,v){const b=H.books.find(x=>x.id===id);v=Math.max(0,Math.min(b.n,parseInt(v,10)||0));b.p=v;if(v>=b.n)b.fin=iso(new Date());else delete b.fin;saveH();go()}
-function delBook(id){H.books=H.books.filter(x=>x.id!==id);saveH();go()}
-function books(){let o='<div class="card"><input type="text" id="bk" maxlength="80" placeholder="Book title"><div class="row2"><input type="number" id="bp" inputmode="numeric" placeholder="Total pages"><button class="b1" style="flex:none;padding:13px 18px" onclick="addBook()">Add</button></div>'+(errMsg?'<div class="err">'+errMsg+'</div>':'')+'</div>';
-const rd=H.books.filter(b=>b.fin).length;o+='<h2>Shelf · '+rd+' finished of '+H.books.length+'</h2>';
-return o+(H.books.length?'<div class="list" style="display:flex;flex-direction:column;gap:10px">'+H.books.map(b=>'<div class="card"><div class="ev" style="gap:8px"><b style="flex:1;min-width:0">'+esc(b.t)+'</b><button class="x" onclick="delBook('+b.id+')">×</button></div><div class="pb"><i style="width:'+Math.round(b.p/b.n*100)+'%"></i></div><div class="ev" style="margin-top:10px;font-size:13px;color:var(--muted)"><span style="flex:1">'+(b.fin?'Finished '+dt(pdt(b.fin).getTime()):Math.round(b.p/b.n*100)+'% read')+'</span><span>Page</span><input class="pg" type="number" value="'+b.p+'" onchange="setPg('+b.id+',this.value)"><span>/ '+b.n+'</span></div></div>').join('')+'</div>':'<div class="card sub c">No books yet.</div>')}
+/* Books = reading calendar (weeks start Monday) */
+let bm=0,rs=null;const MON=['M','T','W','T','F','S','S'];
+function seedR(){if(!H.seedR){H.seedR=1;if(!H.reads.length)H.reads.push({id:1,t:'The Deal',d:'2026-12-01'});saveH()}}
+function bNav(n){bm+=n;go()}
+function openR(d,id){const e=id?H.reads.find(x=>x.id===id):null;rs=e?{id:e.id,d:e.d,t:e.t}:{id:null,d:d,t:''};errMsg='';go()}
+function saveR(){const t=$('#rt').value.trim(),d=$('#rd').value;
+if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){errMsg='Pick a valid date.';rs.t=t;go();return}
+if(!t){errMsg='Enter the book title.';rs.d=d;go();return}
+if(rs.id){const e=H.reads.find(x=>x.id===rs.id);e.t=t;e.d=d}else H.reads.push({id:Date.now(),t,d});
+rs=null;errMsg='';saveH();go()}
+function delR(){H.reads=H.reads.filter(x=>x.id!==rs.id);rs=null;saveH();go()}
+function books(){seedR();const mi=mInfo(bm),today=iso(new Date()),by={};
+H.reads.forEach(r=>{(by[r.d]=by[r.d]||[]).push(r)});
+const inM=r=>r.d.slice(0,7)===mi.y+'-'+p2(mi.m+1),inY=r=>r.d.slice(0,4)===String(mi.y);
+let g='';MON.forEach(l=>g+='<div class="h">'+l+'</div>');
+for(let i=0;i<(new Date(mi.y,mi.m,1).getDay()+6)%7;i++)g+='<div></div>';
+for(let d=1;d<=mi.n;d++){const k=mi.y+'-'+p2(mi.m+1)+'-'+p2(d),rl=by[k]||[],r=rl[0];
+g+='<div class="rd'+(k===today?' tdy':'')+(r?' has':'')+'" onclick="'+(r?'openR(null,'+r.id+')':'openR(\''+k+'\')')+'">'+(r?'<span class="rt">'+esc(r.t)+'</span>':'')+'<b>'+d+'</b>'+(rl.length>1?'<em>+'+(rl.length-1)+'</em>':'')+'</div>'}
+let o='<div class="card"><div class="nv"><button onclick="bNav(-1)">‹</button><b class="g" style="text-align:center">'+mi.label+'</b><button onclick="bNav(1)">›</button></div><div class="rc">'+g+'</div></div><div class="st3"><div><b>'+H.reads.filter(inM).length+'</b><span>This month</span></div><div><b>'+H.reads.filter(inY).length+'</b><span>This year</span></div><div><b>'+H.reads.length+'</b><span>All time</span></div></div><p class="sub" style="margin-top:10px">Tap a day to add the book you read. Tap a book to edit.</p>';
+if(rs)o+='<div class="sbg" onclick="rs=null;errMsg=\'\';go()"><div class="sheet" onclick="event.stopPropagation()"><b>'+(rs.id?'Edit book':'Book read')+'</b><input type="date" id="rd" value="'+rs.d+'"><input type="text" id="rt" maxlength="80" placeholder="Book title" value="'+esc(rs.t)+'">'+(errMsg?'<div class="err">'+errMsg+'</div>':'')+'<div class="row2" style="margin-top:4px"><button class="b1" onclick="saveR()">Save</button>'+(rs.id?'<button class="b2" style="width:auto;padding:13px 16px" onclick="delR()">Delete</button>':'')+'</div></div></div>';
+return o}
+/* Journal: month overview of everything logged */
+let jmo=0,jd=null;
+const MD=[['book','Book','#f0a35e'],['btt','BTT','#ee7b9b'],['food','Food','#5be3a0'],['water','Water','#4fb3d9'],['sleep','Sleep','#9b7bf0'],['poop','Merde','#c2a36b'],['work','Workout','#ff7a85'],['sent','Sentence','#f1eeff'],['hab','Habits','#d1d35c']];
+function dd(k){const o=[],same=t=>iso(new Date(t))===k;
+const rd=H.reads.filter(r=>r.d===k);if(rd.length)o.push(['book','Book',rd.map(r=>r.t).join(', ')]);
+if(H.bbt[k])o.push(['btt','BTT',H.bbt[k]+' °C']);
+const fd=H.food.filter(e=>same(e.t)).sort((a,b)=>a.t-b.t);if(fd.length)o.push(['food','Food',fd.length+' meal'+(fd.length>1?'s':'')+' · '+tm(fd[0].t)+' to '+tm(fd[fd.length-1].t)]);
+if(H.water[k])o.push(['water','Water',H.water[k]+' glasses']);
+if(H.sleep[k])o.push(['sleep','Sleep',H.sleep[k].b+' to '+H.sleep[k].w]);
+const pm=H.poop.filter(e=>same(e.t));if(pm.length)o.push(['poop','Merde',pm.length+'×']);
+const wo=H.workout.filter(w=>w.d===k);if(wo.length)o.push(['work','Workout',wo.map(w=>w.type+' '+w.min+'m').join(', ')]);
+const sn=H.sent.filter(x=>x.d===k);if(sn.length)o.push(['sent','Sentence',sn.map(x=>x.t).join(' / ')]);
+const i=Math.round((pdt(k).getTime()-dAt(0).getTime())/864e5);if(i>=0&&i<DAYS){let c=0;for(let h=0;h<morning.length;h++)if(checks[h+'-'+i])c++;if(c)o.push(['hab','Habits',c+'/'+morning.length+' morning steps'])}
+return o}
+function jMonth(){const b=new Date(2026,11+jmo,1),y=b.getFullYear(),m=b.getMonth(),n=new Date(y,m+1,0).getDate(),today=iso(new Date());
+let g='';MON.forEach(l=>g+='<div class="h">'+l+'</div>');for(let i=0;i<(b.getDay()+6)%7;i++)g+='<div></div>';
+for(let d=1;d<=n;d++){const k=y+'-'+p2(m+1)+'-'+p2(d),on={};dd(k).forEach(x=>on[x[0]]=1);
+g+='<div class="mcell'+(k===jd?' sel':'')+(k===today?' tdy':'')+'" onclick="jd=jd===\''+k+'\'?null:\''+k+'\';go()"><span class="n">'+d+'</span><div class="dg">'+MD.map(x=>'<i class="'+(on[x[0]]?'on':'')+'" style="background:'+x[2]+'"></i>').join('')+'</div></div>'}
+let o='<div class="card"><div class="nv"><button onclick="jmo--;jd=null;go()">‹</button><b class="g" style="text-align:center">'+b.toLocaleDateString([],{month:'long',year:'numeric'})+'</b><button onclick="jmo++;jd=null;go()">›</button></div><div class="mc">'+g+'</div><div class="legd">'+MD.map(x=>'<span><i style="background:'+x[2]+'"></i>'+x[1]+'</span>').join('')+'</div></div>';
+if(jd){const it=dd(jd);o+='<h2>'+pdt(jd).toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})+'</h2><div class="card">'+(it.length?it.map(x=>'<div class="li"><span style="width:8px;height:8px;border-radius:50%;flex:none;background:'+MD.find(z=>z[0]===x[0])[2]+'"></span><div class="g"><b>'+x[1]+'</b> <span class="sub">'+esc(x[2])+'</span></div></div>').join(''):'<span class="sub">Nothing logged this day.</span>')+'</div>'}
+return o}
+function journal(){const t=tab.journal;return'<div class="tabs"><button class="'+(t==='five'?'on':'')+'" onclick="tab.journal=\'five\';go()">5 Weeks</button><button class="'+(t==='month'?'on':'')+'" onclick="tab.journal=\'month\';go()">Month</button></div>'+(t==='five'?jHtml():jMonth())}
 setInterval(()=>{if(sec==='health'&&tab.health==='fasting')go()},60000);
 go();
 </script></body></html>

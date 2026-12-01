@@ -1,4 +1,4 @@
-# Statflect
+# Statsight
 
 **Spotify Wrapped, but for your life.**
 

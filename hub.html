@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Life Hub</title>
+<style>
+:root{--bg:#000;--panel:#1c1930;--panel2:#26223f;--line:#342f52;--text:#f1eeff;--muted:#a39dc2;--accent:#5be3a0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);padding:10px 10px 104px;font-size:15px;-webkit-font-smoothing:antialiased}
+#v{max-width:560px;margin:0 auto}
+h1{margin:6px 0 2px;font-size:22px;letter-spacing:-.01em}h2{margin:20px 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+p{margin:0 0 8px;font-size:13px}.sub{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.c{text-align:center}.big{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.1}.big span{font-size:15px;color:var(--muted);font-weight:500}
+.row2{display:flex;gap:10px;margin-top:14px}
+.b1,.b2{border:0;border-radius:12px;padding:13px;font:600 15px inherit;cursor:pointer;color:inherit}
+.b1{flex:1;background:var(--accent);color:#06130d}.b2{width:56px;background:var(--panel2)}
+.tabs{display:flex;gap:6px;margin:10px 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{flex:1;background:none;border:0;color:var(--muted);padding:9px 0;border-radius:10px;font:500 14px inherit;cursor:pointer}
+.tabs button.on{background:var(--panel2);color:var(--accent);font-weight:600}
+.glasses{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.glasses i{width:24px;height:34px;border-radius:5px 5px 9px 9px;border:2px solid var(--line)}.glasses i.f{background:var(--accent);border-color:var(--accent)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:100px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:11px;color:var(--muted)}.bar i{display:block;width:100%;background:var(--accent);border-radius:6px 6px 2px 2px;min-height:3px;opacity:.85}
+.ev{display:flex;align-items:center;gap:10px}.ev i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);flex:none}
+.gap{margin-left:6px;border-left:2px solid var(--accent);padding:7px 0 7px 17px;font-size:12px;color:var(--muted)}
+input[type=text],input[type=number],input[type=date]{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;outline:0}
+input:focus{border-color:var(--accent)}.err{color:#ff7a85;font-size:12px;margin-top:6px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}.li .g{flex:1;min-width:0}
+.x{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:10px}
+th,td{border:1px solid var(--line);text-align:center;padding:1px 0;min-width:0}
+th.name,td.name{position:sticky;left:0;z-index:1;background:var(--panel);text-align:left;width:84px;padding-left:6px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week{background:var(--panel2);font-size:10px}.sun{border-right:2px solid #5a5385}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:10px;height:10px;margin:0;cursor:pointer;vertical-align:middle;border:1px solid #5a5385;border-radius:2px;background:transparent}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.total{color:var(--muted);font-size:13px;margin:0 0 6px}.gridline{stroke:var(--line)}.weekline{stroke:#5a5385;stroke-dasharray:4 4}.label{font-size:11px;fill:var(--muted)}.area{fill:rgba(91,227,160,.15)}.line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}.dot{fill:var(--accent)}
+svg{width:100%;height:auto;display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none}
+nav div{display:flex;max-width:420px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.6);pointer-events:auto}
+nav button{flex:1;background:none;border:0;color:var(--muted);padding:8px 0 6px;font:500 11px inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:18px}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--accent);background:var(--panel2);font-weight:600}
+.yr{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
+.seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin:14px 0 6px}.seg button{flex:1;background:none;border:0;color:var(--muted);padding:9px 0;border-radius:999px;font:500 13px inherit;cursor:pointer}.seg button.on{background:var(--panel2);color:var(--text);font-weight:600}
+.nv{display:flex;align-items:center;gap:6px;margin:4px 0 8px}.nv .g{flex:1}.nv button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+.mh2{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:22px 0 6px}
+.sr{display:flex;align-items:center;gap:10px;padding:11px 0;cursor:pointer}.sr .d{width:26px;text-align:right;font-weight:600}.sr .w{width:16px;color:var(--muted);font-size:13px}
+.sr .ic{width:14px;height:14px;border:1.5px solid var(--muted);border-radius:50% 50% 45% 45%;flex:none}.sr .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sr.e .t{color:var(--muted)}.sr.big2 .t{white-space:normal;font-size:17px;line-height:1.4}
+.fab{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:#06130d;font-size:30px;line-height:1;cursor:pointer;z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.sbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:560px;display:flex;flex-direction:column;gap:10px}
+.pb{height:6px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-top:8px}.pb i{display:block;height:100%;background:var(--accent)}.pg{width:76px!important;padding:8px!important;text-align:center}
+</style></head><body>
+<div id="v"></div><nav><div id="nav"></div></nav>
+<script>
+const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let H={water:{},food:[],bbt:{},sent:[],books:[]};try{H=Object.assign(H,JSON.parse(localStorage.getItem('hub1')||'{}'))}catch(e){}
+const saveH=()=>{try{localStorage.setItem('hub1',JSON.stringify(H))}catch(e){}};
+let checks={};try{checks=JSON.parse(localStorage.getItem('statflect-grid')||'{}')}catch(e){}
+let sec='journal',tab={health:'water',life:'sent'},errMsg='',sh=null,sv='year',cur=new Date();
+const tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const dt=t=>new Date(t).toLocaleDateString([],{month:'short',day:'numeric'});
+const dur=ms=>Math.floor(ms/36e5)+'h '+p2(Math.floor(ms/6e4)%60)+'m';
+const IC={health:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',life:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',journal:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/>',money:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.500 0-2.500.8-2.500 2s1 1.600 2.500 2 2.500.8 2.500 2-1 2-2.500 2c-1 0-2-.5-2.500-1.500M12 6v2M12 16v2"/>',time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const NAME={health:'Health',life:'Life',journal:'Journal',money:'Money',time:'Time'};
+function go(s){if(s&&s!==sec){sec=s;errMsg='';sh=null}
+$('#nav').innerHTML=Object.keys(NAME).map(k=>'<button class="'+(sec===k?'on':'')+'" onclick="go(\''+k+'\')"><svg viewBox="0 0 24 24">'+IC[k]+'</svg>'+NAME[k]+'</button>').join('');
+$('#v').innerHTML=({health,life,journal:jHtml,money:()=>soon('Money','A simple, Cashew-style log of income and spending.'),time:()=>soon('Time','A 7-day planner with Planned and Actual lanes.')})[sec]();
+if(sec==='journal')jInit();if(sh&&$('#st'))setTimeout(()=>$('#st').focus(),50);if(s)window.scrollTo(0,0)}
+function soon(t,d){return'<h1>'+t+'</h1><p class="sub">Coming next</p><div class="card"><b>'+d+'</b><p class="sub" style="margin-top:6px">This section is next in the build order.</p></div>'}
+/* Journal */
+const morning=["Track Basal","Write Dream","Golden Age","Workout","Cold Shower","Skincare"],DAYS=35,LET=["S","M","T","W","T","F","S"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dAt=i=>new Date(2026,10,30+i);
+function jHtml(){return'<h1>5-Week Tracker</h1><p>Nov 30, 2026 – Jan 3, 2027</p><div class="scroll"><table id="grid"></table></div><div class="card" style="margin-top:12px"><h2 style="margin-top:0">Progress</h2><p class="total" id="total"></p><div id="graph"></div></div>'}
+function jInit(){let h="<tr><th class='name'></th>";
+for(let w=0;w<5;w++){const a=dAt(w*7),b=dAt(w*7+6);h+="<th class='week sun' colspan='7'>Week "+(w+1)+": "+MO[a.getMonth()]+" "+a.getDate()+" – "+MO[b.getMonth()]+" "+b.getDate()+"</th>"}
+h+="</tr><tr><th class='name'>morning</th>";
+for(let i=0;i<DAYS;i++){const d=dAt(i);h+="<th class='"+(i%7===6?"sun":"")+"'>"+LET[d.getDay()]+"<br>"+d.getDate()+"</th>"}
+h+="</tr>";
+morning.forEach((n,k)=>{h+="<tr><td class='name'>"+n+"</td>";for(let i=0;i<DAYS;i++){const key=k+"-"+i;h+="<td class='"+(i%7===6?"sun":"")+"'><input type='checkbox' data-key='"+key+"'"+(checks[key]?" checked":"")+"></td>"}h+="</tr>"});
+$('#grid').innerHTML=h;
+$('#grid').addEventListener("change",e=>{const k=e.target.dataset.key;if(!k)return;if(e.target.checked)checks[k]=true;else delete checks[k];try{localStorage.setItem("statflect-grid",JSON.stringify(checks))}catch(x){}jGraph()});jGraph()}
+function jGraph(){const W=700,Ht=260,L=34,R=14,T=16,B=38,pw=W-L-R,ph=Ht-T-B,mx=morning.length,x=i=>L+i/(DAYS-1)*pw,y=n=>T+ph-n/mx*ph,cs=[];let tot=0;
+for(let i=0;i<DAYS;i++){let n=0;for(let k=0;k<mx;k++)if(checks[k+"-"+i])n++;cs.push(n);tot+=n}
+let s="<svg viewBox='0 0 "+W+" "+Ht+"'>";
+for(let n=0;n<=mx;n++)s+="<line class='gridline' x1='"+L+"' x2='"+(W-R)+"' y1='"+y(n)+"' y2='"+y(n)+"'/><text class='label' x='"+(L-8)+"' y='"+(y(n)+4)+"' text-anchor='end'>"+n+"</text>";
+for(let i=0;i<DAYS;i+=7){const d=dAt(i);if(i>0)s+="<line class='weekline' x1='"+x(i)+"' x2='"+x(i)+"' y1='"+T+"' y2='"+(T+ph)+"'/>";s+="<text class='label' x='"+x(i)+"' y='"+(Ht-12)+"' text-anchor='middle'>"+MO[d.getMonth()]+" "+d.getDate()+"</text>"}
+let pt="";for(let i=0;i<DAYS;i++)pt+=x(i)+","+y(cs[i])+" ";
+s+="<polygon class='area' points='"+x(0)+","+y(0)+" "+pt+x(DAYS-1)+","+y(0)+"'/><polyline class='line' points='"+pt+"'/>";
+for(let i=0;i<DAYS;i++)s+="<circle class='dot' cx='"+x(i)+"' cy='"+y(cs[i])+"' r='3'/>";
+$('#graph').innerHTML=s+"</svg>";$('#total').textContent=tot+" of "+DAYS*mx+" checked ("+Math.round(tot/(DAYS*mx)*100)+"%)"}
+/* Health */
+const HT={water:'Water',fasting:'Fasting',food:'Food',btt:'BTT'};
+function health(){const t=tab.health;return'<h1>Health</h1><div class="tabs">'+Object.keys(HT).map(k=>'<button class="'+(t===k?'on':'')+'" onclick="tab.health=\''+k+'\';errMsg=\'\';go()">'+HT[k]+'</button>').join('')+'</div>'+({water,fasting,food,btt})[t]()}
+function wat(x){const d=iso(new Date());H.water[d]=Math.max(0,(H.water[d]||0)+x);saveH();go()}
+function water(){const n=H.water[iso(new Date())]||0;
+let o='<div class="card c"><div class="big">'+n+' <span>/ 8 glasses</span></div><div class="sub">'+n*250+' ml of 2,000 ml</div><div class="glasses">'+[0,1,2,3,4,5,6,7].map(i=>'<i class="'+(i<n?'f':'')+'"></i>').join('')+'</div><div class="row2"><button class="b2" onclick="wat(-1)">−</button><button class="b1" onclick="wat(1)">+ Glass</button></div></div><h2>Last 7 days</h2><div class="card"><div class="bars">';
+for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const v=H.water[iso(d)]||0;o+='<div class="bar"><span>'+v+'</span><i style="height:'+Math.round(Math.min(v,8)/8*64)+'px"></i>'+LET[d.getDay()]+'</div>'}
+return o+'</div></div>'}
+function fasting(){const f=H.food.slice().sort((a,b)=>a.t-b.t),last=f[f.length-1];
+let o='<div class="card c">'+(last?'<div class="sub">Since last meal</div><div class="big">'+dur(Date.now()-last.t)+'</div><div class="sub">Ate at '+tm(last.t)+'</div>':'<div class="sub">No meals logged yet.</div>')+'<div class="row2"><button class="b1" onclick="tab.health=\'food\';go()">Log a meal</button></div></div>';
+const r=f.slice(-8);if(r.length){let lg=0;for(let i=1;i<f.length;i++)lg=Math.max(lg,f[i].t-f[i-1].t);
+o+='<h2>Your wait chain</h2><div class="card">';r.forEach((e,i)=>{if(i)o+='<div class="gap">waited '+dur(e.t-r[i-1].t)+'</div>';o+='<div class="ev"><i></i><b>'+tm(e.t)+'</b><span class="sub">'+dt(e.t)+(e.txt?' · '+esc(e.txt):'')+'</span></div>'});
+o+='</div>'+(lg?'<p class="sub" style="margin-top:10px">Longest wait so far: '+dur(lg)+'</p>':'')}
+return o}
+function addFood(){H.food.push({t:Date.now(),txt:$('#fd').value.trim()});saveH();go()}
+function delFood(t){H.food=H.food.filter(e=>e.t!==t);saveH();go()}
+function food(){let o='<div class="card"><input type="text" id="fd" maxlength="80" placeholder="What did you eat? (optional)"><div class="row2"><button class="b1" onclick="addFood()">Log meal now</button></div></div><h2>Recent meals</h2>';
+const L=H.food.slice().sort((a,b)=>b.t-a.t).slice(0,20);
+return o+(L.length?'<div class="card">'+L.map(e=>'<div class="li"><div class="g"><b>'+tm(e.t)+'</b> <span class="sub">'+dt(e.t)+'</span><div>'+(e.txt?esc(e.txt):'<span class="sub">Meal</span>')+'</div></div><button class="x" onclick="delFood('+e.t+')">×</button></div>').join('')+'</div>':'<div class="card sub c">Nothing logged yet.</div>')}
+function saveBtt(){const v=parseFloat($('#bt').value);if(!(v>=34&&v<=42)){errMsg='Enter a temperature between 34 and 42 °C.';go();return}errMsg='';H.bbt[iso(new Date())]=Math.round(v*100)/100;saveH();go()}
+function btt(){const d=iso(new Date()),ks=Object.keys(H.bbt).sort().slice(-14),vs=ks.map(k=>H.bbt[k]);
+let o='<div class="card"><div class="sub" style="margin-bottom:8px">Basal temperature today (°C)</div><input type="number" id="bt" step="0.01" inputmode="decimal" placeholder="36.50" value="'+(H.bbt[d]||'')+'">'+(errMsg?'<div class="err">'+errMsg+'</div>':'')+'<div class="row2"><button class="b1" onclick="saveBtt()">'+(H.bbt[d]?'Update today':'Save today')+'</button></div></div><h2>Last 14 entries</h2>';
+if(vs.length<2)return o+'<div class="card sub c">Log at least 2 days to see your chart.</div>';
+const mn=Math.min(...vs)-.1,mx=Math.max(...vs)+.1,W=300,L=8,R=292,T=14,B=92,x=i=>L+i*(R-L)/(vs.length-1),y=v=>B-(v-mn)/(mx-mn)*(B-T),pts=vs.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1));
+return o+'<div class="card"><svg viewBox="0 0 300 110"><line x1="8" x2="292" y1="14" y2="14" class="gridline"/><line x1="8" x2="292" y1="92" y2="92" class="gridline"/><path d="M8,92 L'+pts.join(' L')+' L292,92Z" class="area"/><polyline points="'+pts.join(' ')+'" class="line"/>'+vs.map((v,i)=>'<circle class="dot" cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="3"/>').join('')+'<text class="label" x="8" y="106" style="font-size:9px">'+ks[0].slice(5)+'</text><text class="label" x="292" y="106" text-anchor="end" style="font-size:9px">'+ks[ks.length-1].slice(5)+'</text><text class="label" x="292" y="10" text-anchor="end" style="font-size:9px">'+Math.max(...vs)+'°</text></svg></div>'}
+/* Life */
+const pdt=s=>{const a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])};
+const LT={sent:'Sentence',books:'Books'};
+function life(){const t=tab.life;return'<div class="tabs">'+Object.keys(LT).map(k=>'<button class="'+(t===k?'on':'')+'" onclick="tab.life=\''+k+'\';errMsg=\'\';go()">'+LT[k]+'</button>').join('')+'</div>'+(t==='sent'?sent():books())}
+function setV(v){sv=v;go()}
+function nav(n){const d=new Date(cur);if(sv==='year')d.setFullYear(d.getFullYear()+n);else if(sv==='month')d.setMonth(d.getMonth()+n,1);else d.setDate(d.getDate()+(sv==='week'?7*n:n));cur=d;go()}
+function rng(){const y=cur.getFullYear(),m=cur.getMonth();if(sv==='year')return[new Date(y,0,1),new Date(y,11,31)];if(sv==='month')return[new Date(y,m,1),new Date(y,m+1,0)];if(sv==='week'){const a=new Date(cur);a.setDate(a.getDate()-a.getDay());const b=new Date(a);b.setDate(b.getDate()+6);return[a,b]}return[new Date(cur),new Date(cur)]}
+function sent(){const r=rng(),a=iso(r[0]),b=iso(r[1]),now=new Date(),y=cur.getFullYear();
+const L=H.sent.filter(e=>e.d>=a&&e.d<=b).sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:p.id-q.id);
+const ttl=sv==='year'?(y===now.getFullYear()?'This Year':String(y)):sv==='month'?cur.toLocaleDateString([],{month:'long'}):sv==='week'?'Week of '+r[0].toLocaleDateString([],{month:'short',day:'numeric'}):cur.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
+let o='<div class="yr">'+y+'</div><h1>'+ttl+'</h1><div class="nv"><button onclick="nav(-1)">‹</button><button onclick="nav(1)">›</button><span class="g"></span><button onclick="cur=new Date();go()">Today</button></div><div class="seg">'+['day','week','month','year'].map(v=>'<button class="'+(sv===v?'on':'')+'" onclick="setV(\''+v+'\')">'+v[0].toUpperCase()+v.slice(1)+'</button>').join('')+'</div>';
+const row=(e,big)=>{const d=pdt(e.d);return'<div class="sr'+(big?' big2':'')+'" onclick="openS('+e.id+')"><span class="d">'+d.getDate()+'</span><span class="w">'+LET[d.getDay()]+'</span><i class="ic"></i><span class="t">'+esc(e.t)+'</span></div>'};
+if(sv==='week'){for(let i=0;i<7;i++){const d=new Date(r[0]);d.setDate(d.getDate()+i);const k=iso(d),es=L.filter(e=>e.d===k);if(es.length)es.forEach(e=>o+=row(e));else o+='<div class="sr e" onclick="openNew(\''+k+'\')"><span class="d">'+d.getDate()+'</span><span class="w">'+LET[d.getDay()]+'</span><i class="ic" style="opacity:.3"></i><span class="t">Add a sentence</span></div>'}}
+else if(!L.length)o+='<div class="card sub c" style="margin-top:14px">No sentences here yet. Tap + to add one.</div>';
+else{let mk='';L.forEach(e=>{const m=e.d.slice(0,7);if(sv==='year'&&m!==mk){mk=m;o+='<div class="mh2">'+pdt(e.d).toLocaleDateString([],{month:'long'})+'</div>'}o+=row(e,sv==='day')})}
+o+='<button class="fab" onclick="openNew()">+</button>';
+if(sh)o+='<div class="sbg" onclick="sh=null;errMsg=\'\';go()"><div class="sheet" onclick="event.stopPropagation()"><b>'+(sh.id?'Edit sentence':'New sentence')+'</b><input type="date" id="sd" value="'+sh.d+'"><input type="text" id="st" maxlength="200" placeholder="One sentence about this day" value="'+esc(sh.t||'')+'">'+(errMsg?'<div class="err">'+errMsg+'</div>':'')+'<div class="row2" style="margin-top:4px"><button class="b1" onclick="saveS()">Save</button>'+(sh.id?'<button class="b2" style="width:auto;padding:13px 16px" onclick="delS()">Delete</button>':'')+'</div></div></div>';
+return o}
+function openNew(d){sh={id:null,d:d||iso(sv==='day'?cur:new Date()),t:''};errMsg='';go()}
+function openS(id){const e=H.sent.find(x=>x.id===id);if(e){sh={id:e.id,d:e.d,t:e.t};errMsg='';go()}}
+function saveS(){const d=$('#sd').value,t=$('#st').value.trim();
+if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){errMsg='Pick a valid date.';go();sh.d=sh.d;return}
+if(!t){errMsg='Write a sentence first.';sh.d=d;go();return}
+if(sh.id){const e=H.sent.find(x=>x.id===sh.id);e.d=d;e.t=t}else H.sent.push({id:Date.now(),d,t});
+sh=null;errMsg='';saveH();go()}
+function delS(){H.sent=H.sent.filter(x=>x.id!==sh.id);sh=null;saveH();go()}
+function addBook(){const t=$('#bk').value.trim(),n=parseInt($('#bp').value,10);
+if(!t){errMsg='Enter a book title.';go();return}if(!(n>=1&&n<=5000)){errMsg='Pages must be between 1 and 5000.';go();return}
+errMsg='';H.books.push({id:Date.now(),t,n,p:0});saveH();go()}
+function setPg(id,v){const b=H.books.find(x=>x.id===id);v=Math.max(0,Math.min(b.n,parseInt(v,10)||0));b.p=v;if(v>=b.n)b.fin=iso(new Date());else delete b.fin;saveH();go()}
+function delBook(id){H.books=H.books.filter(x=>x.id!==id);saveH();go()}
+function books(){let o='<div class="card"><input type="text" id="bk" maxlength="80" placeholder="Book title"><div class="row2"><input type="number" id="bp" inputmode="numeric" placeholder="Total pages"><button class="b1" style="flex:none;padding:13px 18px" onclick="addBook()">Add</button></div>'+(errMsg?'<div class="err">'+errMsg+'</div>':'')+'</div>';
+const rd=H.books.filter(b=>b.fin).length;o+='<h2>Shelf · '+rd+' finished of '+H.books.length+'</h2>';
+return o+(H.books.length?'<div class="list" style="display:flex;flex-direction:column;gap:10px">'+H.books.map(b=>'<div class="card"><div class="ev" style="gap:8px"><b style="flex:1;min-width:0">'+esc(b.t)+'</b><button class="x" onclick="delBook('+b.id+')">×</button></div><div class="pb"><i style="width:'+Math.round(b.p/b.n*100)+'%"></i></div><div class="ev" style="margin-top:10px;font-size:13px;color:var(--muted)"><span style="flex:1">'+(b.fin?'Finished '+dt(pdt(b.fin).getTime()):Math.round(b.p/b.n*100)+'% read')+'</span><span>Page</span><input class="pg" type="number" value="'+b.p+'" onchange="setPg('+b.id+',this.value)"><span>/ '+b.n+'</span></div></div>').join('')+'</div>':'<div class="card sub c">No books yet.</div>')}
+setInterval(()=>{if(sec==='health'&&tab.health==='fasting')go()},60000);
+go();
+</script></body></html>

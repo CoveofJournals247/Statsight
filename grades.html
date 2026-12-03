@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Life · Grades &amp; Things</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap">
+<style>
+:root{--bg:#f6f4fb;--p:#fff;--p2:#ece8f7;--ln:#d9d3ec;--tx:#1d1a2e;--mu:#6b6585;--ac:#1f9d62;--bad:#d6334a;--on:#fff;--pp:#f1f0ee;--ink:#2a2a2a;--hand:#27386b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--p:#1c1930;--p2:#26223f;--ln:#342f52;--tx:#f1eeff;--mu:#a39dc2;--ac:#5be3a0;--bad:#ff7a85;--on:#06130d;--pp:#1d1d1f;--ink:#e6e6e6;--hand:#9db7ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--p:#1c1930;--p2:#26223f;--ln:#342f52;--tx:#f1eeff;--mu:#a39dc2;--ac:#5be3a0;--bad:#ff7a85;--on:#06130d;--pp:#1d1d1f;--ink:#e6e6e6;--hand:#9db7ff;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px system-ui,-apple-system,"Segoe UI",sans-serif;padding:12px 12px 40px}
+#app{max-width:560px;margin:0 auto}
+h1{font-size:28px;margin:6px 2px 2px}h3{margin:16px 0 6px;font-size:14px;color:var(--ac)}
+.mu{color:var(--mu);font-size:12px}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button{flex:1;padding:10px;border-radius:999px;border:1px solid var(--ln);background:var(--p);color:var(--mu);font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--p2);color:var(--ac);border-color:var(--ac)}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-top:12px}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--p2);color:var(--tx);font:inherit;min-width:0}
+input:focus,select:focus{outline:0;border-color:var(--ac)}
+.nm{font-size:20px;font-weight:700;background:transparent;border:0;padding:4px 0}
+.row{display:flex;gap:8px;align-items:center}
+.pt{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--ln)}
+.pt .c{grid-column:1/3}.pt .s{grid-column:2/4;display:flex;gap:6px;align-items:center}
+.ex{display:flex;gap:6px;align-items:center;margin:8px 0}.ex span:first-child{min-width:48px;font-weight:600}
+.b1,.b2,.x{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.b1{background:var(--ac);color:var(--on)}.b2{background:var(--p2);color:var(--tx)}.x{background:transparent;color:var(--mu);padding:6px 10px}.w{width:100%;margin-top:12px}
+.ok{color:var(--ac);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.big{font-size:44px;font-weight:800;line-height:1}
+.bar{height:10px;background:var(--p2);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{background:var(--p2);border-radius:999px;padding:5px 10px;font-size:12px}
+.add{display:grid;grid-template-columns:1fr 1fr 80px;gap:6px}.add .n{grid-column:1/4}.add button{grid-column:1/4}
+.it{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}.it .t{flex:1;min-width:0;word-break:break-word}.it b{min-width:24px;text-align:center}
+.q{width:32px;height:32px;border-radius:50%;border:1px solid var(--ln);background:var(--p2);color:var(--tx);font-size:18px;cursor:pointer;padding:0}
+.seg{display:flex;gap:6px;margin:18px 0 8px}.seg button{flex:1;padding:8px;border-radius:999px;border:1px solid var(--ln);background:var(--p2);color:var(--mu);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.seg button.on{color:var(--ac);border-color:var(--ac)}
+/* paper form */
+.paper{background:var(--pp);color:var(--ink);border:1px solid var(--ln);border-radius:4px;padding:18px 14px 20px;font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-size:14px;overflow-x:auto;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.paper h4{margin:0 0 14px;text-align:center;font-size:16px;letter-spacing:.2px}
+.paper h5{margin:16px 0 8px;font-size:15px}
+.hw{font-family:Caveat,"Bradley Hand","Segoe Script",cursive;color:var(--hand);font-size:21px;line-height:1.1}
+table.ft{width:100%;border-collapse:collapse;min-width:300px}
+.ft th,.ft td{border:1px solid var(--ink);padding:3px 6px;text-align:center;height:26px}
+.ft th{font-weight:500;font-size:14px}
+.eq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;min-width:64px}
+.fr>*:first-child{border-bottom:1px solid var(--ink);padding:0 8px 1px;width:100%;text-align:center}.fr>*:last-child{padding-top:1px}
+.ul{border-bottom:1px solid var(--ink);padding:0 10px;min-width:48px;text-align:center;display:inline-block}
+.gl{display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;align-items:end;margin-top:6px;max-width:380px}
+.gl .hw{text-align:center;border-bottom:1px solid var(--ink);min-width:70px;padding:0 4px}
+.box{border:1px solid var(--ink);padding:8px 22px;min-width:96px;text-align:center}
+.pin{background:transparent;border:0;border-bottom:1px dashed var(--ln);border-radius:0;padding:2px;font-family:Caveat,"Bradley Hand","Segoe Script",cursive;font-size:21px;line-height:1.1;color:var(--hand);text-align:center;width:100%;min-width:38px}.pin:focus{border-bottom-color:var(--hand)}.ft td.nb,.ft th.nb{border:0;width:30px;padding:0}.ft .x{padding:2px 6px;color:var(--ink)}.rm{margin-top:18px;display:flex;gap:8px;align-items:flex-end}.rm .hw{flex:1;border-bottom:1px solid var(--ink)}
+</style></head><body><div id="app"></div>
+<script>
+const K='lifeGT1',$=id=>document.getElementById(id),CATS=['Clothes','Tech','Books','Stationery','Kitchen','Bathroom','Decor','Other'],NAMES=['Prelims','Midterms','Finals'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=x=>(Math.floor(x*100+1e-7)/100).toString(),r1=x=>Math.floor(x*10+1e-7)/10,pc=(s,t)=>t>0?s/t*100:null;
+let S={tab:'g',pass:60,goal:0,gone:0,items:[],subs:[{n:'4Y1',v:1,pt:[
+{d:'2026-10-12',c:'Pharm',s:24,t:50,p:0},{d:'2026-10-18',c:'Hema',s:38,t:50,p:0},{d:'2026-10-25',c:'Maternal',s:26,t:50,p:0},
+{d:'2026-10-24',c:'Funda',s:26,t:50,p:1},{d:'2026-11-03',c:'Cardio',s:40,t:50,p:1},{d:'2026-11-04',c:'Pedia',s:38,t:50,p:1},{d:'2026-11-05',c:'Fabs',s:23,t:50,p:1}],
+ex:[{s:78,t:120},{s:78,t:120},{s:'',t:''}]}]};
+try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.subs)S=Object.assign(S,o)}catch(e){}
+S.subs.forEach(s=>{const e=s.ex&&s.ex[0];if(e&&e.s===58.6&&e.t===100)s.ex[0]={s:78,t:120}});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+/* Tasks 40%, each exam 20%; period grade = raw ÷ weights counted so far. Percents round to 1 decimal like the paper form. */
+function calc(s,i){let a=0,b=0;s.pt.forEach(x=>{if(x.p<=i&&x.t>0){a+=+x.s||0;b+=+x.t}});
+const ptp=b>0?r1(a/b*100):null,exs=[];let raw=0,w=0;if(ptp!=null){raw+=r1(ptp*.4);w+=.4}
+for(let k=0;k<=i;k++){const e=s.ex[k],p=e&&e.t>0?r1(pc(+e.s||0,+e.t)):null;if(p!=null){exs.push({k,p});raw+=r1(p*.2);w+=.2}}
+return{ptp,exs,raw,w,g:w>0?r1(raw/w):null,a,b}}
+const num=v=>v===''?'':+v;
+function setPT(si,j,k,v){S.subs[si].pt[j][k]=(k==='d'||k==='c')?v:num(v);save();R()}
+function setEx(si,i,k,v){S.subs[si].ex[i][k]=num(v);save();R()}
+function addPT(si,p){S.subs[si].pt.push({d:'',c:'',s:'',t:'',p});save();R()}
+function delPT(si,j){S.subs[si].pt.splice(j,1);save();R()}
+function addSub(){S.subs.push({n:'New subject',v:0,pt:[],ex:[{s:'',t:''},{s:'',t:''},{s:'',t:''}]});save();R()}
+function delSub(si){if(confirm('Delete this subject?')){S.subs.splice(si,1);save();R()}}
+function setV(si,i){S.subs[si].v=i;save();R()}
+const fmtD=d=>{const m=String(d||'').split('-');return m.length===3?(+m[1])+'/'+(+m[2]):''};
+const fr=(a,b)=>'<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';
+const hw=v=>'<span class="hw">'+v+'</span>',ul=v=>'<span class="hw ul">'+v+'</span>';
+function paper(s,i){const c=calc(s,i),T=['PRELIM','MIDTERM','FINAL'][i],L=['Preliminary','Midterm','Finals'];
+let ca=0,cb=0;s.pt.forEach(x=>{if(x.p<i&&x.t>0){ca+=+x.s||0;cb+=+x.t}});
+const rows=s.pt.filter(x=>x.p===i);
+let tr=cb>0?'<tr><td></td><td class="hw">Total '+(i>1?'prior':'Prelim')+' PT</td><td class="hw">'+f(ca)+'</td><td class="hw">'+f(cb)+'</td></tr>':'';
+tr+=rows.map(x=>'<tr><td class="hw">'+fmtD(x.d)+'</td><td class="hw">'+esc(x.c)+'</td><td class="hw">'+x.s+'</td><td class="hw">'+x.t+'</td></tr>').join('');
+for(let n=rows.length+(cb>0?1:0);n<5;n++)tr+='<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>';
+tr+='<tr><td></td><td style="text-align:right">Total</td><td class="hw">'+(c.b>0?f(c.a):'')+'</td><td class="hw">'+(c.b>0?f(c.b):'')+'</td></tr>';
+const ex=s.ex[i]||{},has=ex.t>0,ep=has?r1(pc(+ex.s||0,+ex.t)):null;
+let h='<div class="paper"><h4>'+T+' GRADE COMPUTATION</h4><h5>Performance Task</h5><table class="ft"><tr><th>Date</th><th>Concept</th><th>Score</th><th>Total items</th></tr>'+tr+'</table>';
+h+='<div class="eq">'+fr('Total Score','Total # of Items')+'='+fr(hw(c.b>0?f(c.a):''),hw(c.b>0?f(c.b):''))+'='+ul(c.b>0?f(c.a/c.b):'')+'× 100 ='+ul(c.ptp!=null?f(c.ptp):'')+'</div>';
+h+='<h5>'+L[i]+' Examination</h5><div class="eq">'+fr('Total Score','Total # of Items')+'='+fr(hw(has?ex.s:''),hw(has?ex.t:''))+'='+ul(has?f(ep/100):'')+'× 100 ='+ul(has?f(ep):'')+'</div>';
+h+='<h5>'+T+' GRADE</h5><div class="gl"><span>Performance Task:</span><span class="hw">'+(c.ptp!=null?f(c.ptp):'')+'</span><span>× 0.40 = <span class="hw ul">'+(c.ptp!=null?f(c.ptp*.4):'')+'</span></span>';
+for(let k=0;k<=i;k++){const e=c.exs.find(y=>y.k===k);h+='<span>'+L[k]+' Exam:</span><span class="hw">'+(e?f(e.p):'')+'</span><span>× 0.20 = <span class="hw ul">'+(e?f(e.p*.2):'')+'</span></span>'}
+h+='<span style="grid-column:1/3;text-align:right">'+L[i]+' RAW Grade</span><span class="hw ul">'+(c.g!=null?f(c.raw):'')+'</span></div>';
+h+='<div class="eq" style="margin-top:20px">'+fr(L[i]+' RAW Grade',f(c.w||0))+'=<span class="box hw" style="font-size:26px">'+(c.g!=null?f(c.g):'&nbsp;')+'</span></div>';
+h+='<div class="rm">REMARKS (passed or failed?):<span class="hw">'+(c.g==null?'':c.g>=S.pass?'Passed':'Failed')+'</span></div></div>';return h}
+function sCard(s,si){const o=calc(s,2),v=s.v==null?1:s.v;
+let h='<div class="card"><div class="row"><input class="nm" value="'+esc(s.n)+'" onchange="S.subs['+si+'].n=this.value;save();R()"><button class="x" onclick="delSub('+si+')">Delete</button></div><div class="mu">Standing so far: '+(o.g==null?'–':'<b class="'+(o.g>=S.pass?'ok':'bad')+'">'+f(o.g)+'%</b>')+'</div>';
+for(let i=0;i<3;i++){const ex=s.ex[i];
+h+='<h3>'+NAMES[i]+'</h3>'+s.pt.map((x,j)=>x.p===i?ptRow(si,j,x):'').join('')+'<button class="b2" onclick="addPT('+si+','+i+')">+ performance task</button><div class="ex"><span>Exam</span><input type="number" inputmode="decimal" placeholder="score" value="'+ex.s+'" onchange="setEx('+si+','+i+',\'s\',this.value)"><span>/</span><input type="number" inputmode="decimal" placeholder="items" value="'+ex.t+'" onchange="setEx('+si+','+i+',\'t\',this.value)"></div>'}
+h+='<div class="seg">'+NAMES.map((n,i)=>'<button class="'+(v===i?'on':'')+'" onclick="setV('+si+','+i+')">'+n+' form</button>').join('')+'</div>'+paper(s,v);
+return h+'</div>'}
+function ptRow(si,j,x){const v=y=>y===''?'':y;
+return'<div class="pt"><input class="c" placeholder="Concept" value="'+esc(x.c)+'" onchange="setPT('+si+','+j+',\'c\',this.value)"><button class="x" onclick="delPT('+si+','+j+')">×</button><input type="date" value="'+x.d+'" onchange="setPT('+si+','+j+',\'d\',this.value)"><div class="s"><input type="number" inputmode="decimal" placeholder="score" value="'+v(x.s)+'" onchange="setPT('+si+','+j+',\'s\',this.value)"><span>/</span><input type="number" inputmode="decimal" placeholder="items" value="'+v(x.t)+'" onchange="setPT('+si+','+j+',\'t\',this.value)"></div></div>'}
+function gView(){return'<div class="card"><div class="mu">Passing grade (%)</div><input type="number" value="'+S.pass+'" onchange="S.pass=+this.value||0;save();R()"><p class="mu" style="margin:8px 0 0">Tasks count 40% and each exam 20%. A period’s grade divides by the weights counted so far, like the school form.</p></div>'+S.subs.map(sCard).join('')+'<button class="b2 w" onclick="addSub()">+ subject</button>'}
+/* Editable paper form: replaces the cards above it */
+function fd(d){const m=String(d||'').split('-');return m.length===3?(+m[1])+'/'+(+m[2]):(d||'')}
+const pin=(v,fn,t)=>'<input class="pin"'+(t?' type="number" inputmode="decimal"':'')+' value="'+esc(v===undefined?'':v)+'" onchange="'+fn+'">';
+function paper(s,si,i){const c=calc(s,i),T=['PRELIM','MIDTERM','FINAL'][i],L=['Preliminary','Midterm','Finals'];
+let ca=0,cb=0;s.pt.forEach(x=>{if(x.p<i&&x.t>0){ca+=+x.s||0;cb+=+x.t}});
+let tr=cb>0?'<tr><td></td><td class="hw">Total '+(i>1?'prior':'Prelim')+' PT</td><td class="hw">'+f(ca)+'</td><td class="hw">'+f(cb)+'</td><td class="nb"></td></tr>':'';
+s.pt.forEach((x,j)=>{if(x.p!==i)return;const g=k=>"setPT("+si+","+j+",'"+k+"',this.value)";
+tr+='<tr><td>'+pin(fd(x.d),g('d'))+'</td><td>'+pin(x.c,g('c'))+'</td><td>'+pin(x.s,g('s'),1)+'</td><td>'+pin(x.t,g('t'),1)+'</td><td class="nb"><button class="x" onclick="delPT('+si+','+j+')">×</button></td></tr>'});
+tr+='<tr><td></td><td style="text-align:right">Total</td><td class="hw">'+(c.b>0?f(c.a):'')+'</td><td class="hw">'+(c.b>0?f(c.b):'')+'</td><td class="nb"></td></tr>';
+const ex=s.ex[i]||{},has=ex.t>0,ep=has?r1(pc(+ex.s||0,+ex.t)):null,e=k=>"setEx("+si+","+i+",'"+k+"',this.value)";
+let h='<div class="paper"><h4>'+T+' GRADE COMPUTATION</h4><h5>Performance Task</h5><table class="ft"><tr><th>Date</th><th>Concept</th><th>Score</th><th>Total items</th><th class="nb"></th></tr>'+tr+'</table><button class="b2" style="margin-top:8px" onclick="addPT('+si+','+i+')">+ row</button>';
+h+='<div class="eq">'+fr('Total Score','Total # of Items')+'='+fr(hw(c.b>0?f(c.a):''),hw(c.b>0?f(c.b):''))+'='+ul(c.b>0?f(c.a/c.b):'')+'× 100 ='+ul(c.ptp!=null?f(c.ptp):'')+'</div>';
+h+='<h5>'+L[i]+' Examination</h5><div class="eq">'+fr('Total Score','Total # of Items')+'='+fr(pin(ex.s,e('s'),1),pin(ex.t,e('t'),1))+'='+ul(has?f(ep/100):'')+'× 100 ='+ul(has?f(ep):'')+'</div>';
+h+='<h5>'+T+' GRADE</h5><div class="gl"><span>Performance Task:</span><span class="hw">'+(c.ptp!=null?f(c.ptp):'')+'</span><span>× 0.40 = <span class="hw ul">'+(c.ptp!=null?f(r1(c.ptp*.4)):'')+'</span></span>';
+for(let k=0;k<=i;k++){const x=c.exs.find(y=>y.k===k);h+='<span>'+L[k]+' Exam:</span><span class="hw">'+(x?f(x.p):'')+'</span><span>× 0.20 = <span class="hw ul">'+(x?f(r1(x.p*.2)):'')+'</span></span>'}
+h+='<span style="grid-column:1/3;text-align:right">'+L[i]+' RAW Grade</span><span class="hw ul">'+(c.g!=null?f(c.raw):'')+'</span></div>';
+h+='<div class="eq" style="margin-top:20px">'+fr(L[i]+' RAW Grade',f(c.w||0))+'=<span class="box hw" style="font-size:26px">'+(c.g!=null?f(c.g):'&nbsp;')+'</span></div>';
+h+='<div class="rm">REMARKS (passed or failed?):<span class="hw">'+(c.g==null?'':c.g>=S.pass?'Passed':'Failed')+'</span></div></div>';return h}
+function sCard(s,si){const v=s.v==null?1:s.v;return'<div class="card"><div class="row"><input class="nm" value="'+esc(s.n)+'" onchange="S.subs['+si+'].n=this.value;save();R()"><button class="x" onclick="delSub('+si+')">Delete</button></div><div class="seg">'+NAMES.map((n,i)=>'<button class="'+(v===i?'on':'')+'" onclick="setV('+si+','+i+')">'+n+'</button>').join('')+'</div>'+paper(s,si,v)+'</div>'}
+/* Things I own */
+function addItem(){const n=$('in').value.trim();if(!n)return;S.items.push({id:Date.now(),n,c:$('ic').value,q:Math.max(1,+$('iq').value||1)});save();R();$('in').focus()}
+function bump(id,d){const x=S.items.find(y=>y.id===id);if(!x)return;x.q+=d;if(x.q<1){S.gone+=1;S.items=S.items.filter(y=>y.id!==id)}save();R()}
+function delItem(id){const x=S.items.find(y=>y.id===id);if(x)S.gone+=x.q;S.items=S.items.filter(y=>y.id!==id);save();R()}
+function oView(){const tot=S.items.reduce((a,x)=>a+x.q,0),by={};S.items.forEach(x=>by[x.c]=(by[x.c]||0)+x.q);
+let h='<div class="card"><div class="big">'+tot+'</div><div class="mu">things I own · '+S.items.length+' kinds · let go of '+S.gone+'</div><div class="mu" style="margin-top:10px">Goal: own no more than</div><input type="number" placeholder="e.g. 300" value="'+(S.goal||'')+'" onchange="S.goal=+this.value||0;save();R()">';
+if(S.goal>0){const p=Math.min(100,tot/S.goal*100);h+='<div class="bar"><i style="width:'+p+'%;'+(tot>S.goal?'background:var(--bad)':'')+'"></i></div><div class="mu" style="margin-top:4px">'+(tot>S.goal?(tot-S.goal)+' over the goal':(S.goal-tot)+' to spare')+'</div>'}
+h+='<div class="chips">'+Object.keys(by).map(k=>'<span>'+esc(k)+' <b>'+by[k]+'</b></span>').join('')+'</div></div>';
+h+='<div class="card"><div class="add"><input class="n" id="in" maxlength="60" placeholder="Item (e.g. black hoodie)" onkeydown="if(event.key===\'Enter\')addItem()"><select id="ic">'+CATS.map(c=>'<option>'+c+'</option>').join('')+'</select><span></span><input id="iq" type="number" min="1" value="1"><button class="b1" onclick="addItem()">Add</button></div></div>';
+CATS.forEach(c=>{const xs=S.items.filter(x=>x.c===c);if(!xs.length)return;h+='<div class="card"><div class="mu">'+c+'</div>'+xs.map(x=>'<div class="it"><span class="t">'+esc(x.n)+'</span><button class="q" onclick="bump('+x.id+',-1)">−</button><b>'+x.q+'</b><button class="q" onclick="bump('+x.id+',1)">+</button><button class="x" onclick="delItem('+x.id+')">×</button></div>').join('')+'</div>'});
+return h+'<p class="mu" style="text-align:center;margin-top:14px">Tap − on the last one, or ×, to log letting it go.</p>'}
+function R(){$('app').innerHTML='<h1>Life</h1><div class="mu">School and belongings</div><div class="tabs"><button class="'+(S.tab==='g'?'on':'')+'" onclick="S.tab=\'g\';save();R()">Grades</button><button class="'+(S.tab==='o'?'on':'')+'" onclick="S.tab=\'o\';save();R()">Things I own</button></div>'+(S.tab==='g'?gView():oView())}
+R();
+</script></body></html>
